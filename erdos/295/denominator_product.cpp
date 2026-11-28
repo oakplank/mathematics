@@ -80,6 +80,8 @@ void witness(const State& s, const mpz_class& x, const mpz_class& y) {
     }
 }
 
+#include "pair_divisors.hpp"
+
 bool solve_pair(const mpq_class& r, const mpz_class& start, mpz_class& answer_x, mpz_class& answer_y) {
     if (r<=0) return false;
     mpz_class a=r.get_num(), b=r.get_den();
@@ -97,6 +99,8 @@ bool solve_pair(const mpq_class& r, const mpz_class& start, mpz_class& answer_x,
             if (hi>cut) hi=cut;
         }
     }
+    auto result=pair_by_divisors(a,b,lo,hi,answer_x,answer_y);
+    if (result!=PairDecision::skip) return result==PairDecision::present;
     for (mpz_class x=lo; x<=hi; ++x) {
         mpz_class den=a*x-b, num=b*x;
         if (mpz_divisible_p(num.get_mpz_t(),den.get_mpz_t())) {
@@ -191,13 +195,16 @@ void search(State& s, Counts& counts, bool splitting) {
     }
 }
 
+#include "threshold_partition.hpp"
+
 int main(int argc, char** argv) {
-    if (argc!=4) return 2;
+    if (argc!=4 && argc!=6) return 2;
     State s;
     s.lower=std::stoi(argv[1]); terms=std::stoi(argv[2]); int threads=std::stoi(argv[3]);
     if (s.lower<2 || terms<2 || terms>max_terms || threads<1) return 2;
     split=std::min(20,terms-2);
     prepare();
+    if (argc==6) return partition_search(s,threads,std::stoi(argv[4]),std::stoi(argv[5]));
     Counts initial;
     search(s,initial,true);
     U64 nodes=initial.nodes, exact=0, wide=0;

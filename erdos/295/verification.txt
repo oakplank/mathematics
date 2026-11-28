@@ -14,7 +14,74 @@ minimum=20 terms=36 third-last-bound=309 prefixes=239703226 exact-pair-calls=102
 minimum=21 terms=38 found=0 prefixes=1369013745 single-term checks=159 wide two-term checks=22697
 minimum=21 terms=38 third-last-bound=726 prefixes=3455282044 exact-pair-calls=2405504 hits=0
 
-SHA-256 of the source files in this directory (LF line endings):
+SHA-256 of the November 27 sources at oakplank/mathematics commit
+d9897cf43cde8d23042ee749daf498a75bd6b01a (LF line endings):
 7d1cafc3b8f225cbb4d3a43365c34041a866a66c97b2e854a83dc2924feea663  denominator_product.cpp
 81094c82310f8891047676e2c9618b1ae61bd5d668ce795ba16078a0fb30b2c3  bounded_prefix_audit.cpp
 1c94158b3c4f641c44d4c90890ebb5cf01ccecedb73ae4b080e9a96261d9bef8  Certificate.lean
+
+November 28 results (Pacific time).
+
+Two 37-term witnesses at minimum 20. Positive searches stop after the first hit.
+WITNESS 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 48 49 51 52 56 58 63 1309176 3213670446 563565103518093600
+minimum=20 terms=37 threshold=64 above=3 found=1 prefixes=376996061 exact=65 wide=1636874
+WITNESS 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 44 45 48 50 51 52 54 55 60 62 65 87 1976436 112165995770400
+minimum=20 terms=37 threshold=64 above=4 found=1 prefixes=1711757468 exact=991 wide=7311318
+
+Both 36-term searches repeated the November 27 counters above. The updated
+independent audit with the gcd pair check repeated its original 36-term result.
+
+Exclusion at minimum 22 and 40 terms. Every feasible count above 70 is included.
+minimum=22 terms=40 threshold=70 above=0 found=0 prefixes=11 exact=0 wide=0
+minimum=22 terms=40 threshold=70 above=1 found=0 prefixes=4521628 exact=0 wide=0
+minimum=22 terms=40 threshold=70 above=2 found=0 prefixes=137585014 exact=0 wide=27762
+minimum=22 terms=40 threshold=70 above=3 found=0 prefixes=542393912 exact=12 wide=234959
+minimum=22 terms=40 threshold=70 above=4 found=0 prefixes=1395394303 exact=23 wide=236355
+minimum=22 terms=40 threshold=70 above=5 found=0 prefixes=1203501041 exact=13 wide=40644
+minimum=22 terms=40 threshold=70 above=6 found=0 prefixes=342271882 exact=1 wide=584
+minimum=22 terms=40 threshold=70 above=7 found=0 prefixes=60261190 exact=0 wide=0
+minimum=22 terms=40 threshold=70 above=8 found=0 prefixes=12501604 exact=0 wide=0
+minimum=22 terms=40 threshold=70 above=9 found=0 prefixes=852368 exact=0 wide=0
+minimum=22 terms=40 threshold=70 above=10 found=0 prefixes=9254 exact=0 wide=0
+At least 11 above 70 gives maximum sum at most
+3802340869865969920049425261/3806776396725159220237274400 < 1.
+
+Exact witness checks from Certificate.lean: lengths, first denominator, strict
+increase and reciprocal sum. For each list, clearing denominators gives
+equal numerator and denominator, both printed below.
+threeAbove64 minimum=20 terms=37 common=65937117111616951200
+fourAbove64 minimum=20 terms=37 common=219060189739591200
+transferred22 minimum=22 terms=41 common=65937117111616951200
+direct22 minimum=22 terms=41 common=419319734481306701436794400
+
+Lean 4.33.1 checked the four new lists, the six-for-two identity and the
+upper sum for 11 large denominators. The lower-bound searches run in C++.
+
+Small-case controls: the threshold searches matched an exact rational traversal
+on every count above the threshold, at (3,5,7), (4,8,13), (4,8,20) and (5,9,17)
+(minimum, length, threshold). A fifth held-out case (6,11,20) had four solutions in two groups, with
+one and two denominators above 20. Both groups matched the direct traversal.
+The group-of-divisors terminal solver agreed with
+direct scans on interval widths 18877936 and 69204142 and four positive cases.
+The separate gcd pair verifier matched 51921 direct comparisons, 8106 positive.
+The four-minute historical audit timed out on 40 at cutoff 22. A short profile
+found a final-pair interval of width 4453715411. The gcd-based audit with the
+original checkpoint reached its seven-minute limit. At six minutes 11 of its
+12 workers had already stopped computing. To distinguish one very slow pair
+from a scheduling bottleneck, the last cross-check splits dense prefixes more
+deeply. This scheduling mode reproduced the 77 positive pairs at (4,8) and
+excluded length 36 at 20. Its run at (22,40) also timed out after 165 seconds.
+The 11 completed groups are the proof at cutoff 22. The cross-check has no
+verdict. A future independent run can use a saved work queue or a separately
+implemented verifier that writes completed subproblems to disk.
+
+Release check: Lean accepted Certificate.lean with warnings treated as errors.
+Fresh builds of both public C++ programs reproduced both 36-term exclusions
+at cutoff 20. The grouped run at cutoff 22 reproduced every counter above.
+
+SHA-256 of November 28 sources below, after converting CRLF to LF:
+a0c340dfaa4eb95041ad9d17339eb218ab3778af4797fde8d15bcb693ad686c8  denominator_product.cpp
+68ec9ca3879577bdeae788b15a7ff2155e04a1072b68e1f6834768951d81716b  threshold_partition.hpp
+d2ed51c66e7fb18c96b37e8eb9096e6121d8d340ee2884dac9fa5e2be62f24a3  pair_divisors.hpp
+75a33ef04bc472a62f15a8f703a1185bfaea047ea9e2c3d57c5175b04ad8a017  bounded_prefix_audit.cpp
+7b217db4d4b1923fce37fe21c8d636d9ebfef5536fbce7a58fc1e3e07b432d7b  Certificate.lean

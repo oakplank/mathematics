@@ -4,7 +4,7 @@ Research notes by Jacob Branch ([@oakplank](https://github.com/oakplank)).
 
 ## Erdős problem 295
 
-How many different fractions of the form $1/d$, with every denominator at least 21, does it take to add up to 1? Kyunghan Bae found 39 that work. Our two exhaustive searches ruled out 38 or fewer. [Proof, code and run outputs](erdos/295/README.md)
+How many distinct fractions of the form $1/d$ does it take to add to 1? With every denominator at least 20, the minimum is 37. Raising the cutoff to 21 or 22 gives exact minima of 39 and 41, respectively. [Proofs, fraction lists, code and run outputs](erdos/295/README.md)
 
 ## Erdős problem 404
 

@@ -8,6 +8,7 @@
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 using Word = std::uint64_t;
@@ -15,6 +16,7 @@ constexpr Word unit=1000000000000000ULL;
 constexpr int base_primes[]={11,13,17,19,23,29,31,37,41,43,47,53};
 constexpr int masks=1<<12;
 int cut, length, last_small, fourth_bound, checkpoint;
+bool split_dense=false;
 std::vector<Word> weight, cumulative;
 std::vector<int> drop;
 std::array<std::array<Word,49>,masks> max_final_weight;
@@ -26,6 +28,48 @@ mpq_class remainder(const Prefix& prefix) {
     mpq_class residual(1);
     for (int d:prefix) residual-=mpq_class(1,d);
     return residual;
+}
+
+// For very wide intervals, group possible x by g = gcd(x,b). Write x = gz
+// and b = gh. Since gcd(h,z) = gcd(a,b) = 1, az-h is coprime to hz.
+// The last denominator is ghz/(az-h), so 1 <= az-h <= g is necessary.
+// This bounds z in each group even when the full interval for x is enormous.
+bool wide_pair_by_gcd(const mpz_class& a, const mpz_class& b, const mpz_class& lo,
+                      const mpz_class& hi, unsigned max_prefix) {
+    std::vector<std::pair<unsigned,unsigned>> factors;
+    mpz_class unfactored=b;
+    for (unsigned p=2; p<=max_prefix && mpz_class(p)*p<=unfactored; p+=(p==2?1:2)) {
+        unsigned power=0;
+        while (mpz_divisible_ui_p(unfactored.get_mpz_t(),p)) {
+            mpz_divexact_ui(unfactored.get_mpz_t(),unfactored.get_mpz_t(),p);
+            ++power;
+        }
+        if (power) factors.emplace_back(p,power);
+    }
+    if (unfactored>1) {
+        // The reduced b divides the least common multiple of the prefix.
+        if (unfactored>max_prefix) throw std::logic_error("incomplete prefix factorization");
+        factors.emplace_back(unfactored.get_ui(),1);
+    }
+    std::function<bool(std::size_t,const mpz_class&)> visit_divisors =
+        [&](std::size_t i,const mpz_class& g) {
+            if (i<factors.size()) {
+                auto [p,e]=factors[i];
+                mpz_class value=g;
+                for (unsigned j=0; j<=e && value<=hi; ++j,value*=p)
+                    if (visit_divisors(i+1,value)) return true;
+                return false;
+            }
+            mpz_class h=b/g;
+            mpz_class first=(lo+g-1)/g, last=hi/g, bound=(h+g)/a;
+            if (last>bound) last=bound;
+            for (mpz_class z=first; z<=last; ++z) {
+                mpz_class divisor=a*z-h, numerator=b*z;
+                if (mpz_divisible_p(numerator.get_mpz_t(),divisor.get_mpz_t())) return true;
+            }
+            return false;
+        };
+    return visit_divisors(0,1);
 }
 
 bool exact_pair(const Prefix& prefix, Word first, Word last) {
@@ -41,6 +85,8 @@ bool exact_pair(const Prefix& prefix, Word first, Word last) {
         mpz_class limit=b/(a-hi);
         if (hi>limit) hi=limit;
     }
+    if (hi-lo>500000)
+        return wide_pair_by_gcd(a,b,lo,hi,prefix.back());
     for (mpz_class x=lo; x<=hi; ++x) {
         mpz_class numerator=b*x, denominator=a*x-b;
         if (mpz_divisible_p(numerator.get_mpz_t(),denominator.get_mpz_t()))
@@ -51,7 +97,15 @@ bool exact_pair(const Prefix& prefix, Word first, Word last) {
 
 void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition) {
     int used=prefix.size(), left=length-used;
-    if (partition && used==checkpoint) { starts.push_back(prefix); return; }
+    if (partition && used>=checkpoint) {
+        // A nearly consecutive prefix leaves a small residual and can keep
+        // one worker busy after the rest finish. Subdivide those jobs.
+        int holes=prefix.back()-cut+1-used;
+        if (!split_dense || holes>=3 || used>=length-2 || (used>=length-4 && holes>=1)) {
+            starts.push_back(prefix);
+            return;
+        }
+    }
     ++counts.prefixes;
     // M*r lies between M-total-used and M-total. All small input weights
     // are rounded down. Bounds get wider as more terms are used.
@@ -131,7 +185,9 @@ mpq_class least_positive_gap(int bound) {
 }
 
 int main(int argc,char** argv) {
-    if (argc!=4) return 2;
+    if (argc!=4 && argc!=5) return 2;
+    if (argc==5 && std::string(argv[4])!="--split-dense") return 2;
+    split_dense=argc==5;
     cut=std::stoi(argv[1]); length=std::stoi(argv[2]); int workers=std::stoi(argv[3]);
     if (cut<2 || length<4 || length>48 || workers<1) return 2;
     mpq_class gap(1);
