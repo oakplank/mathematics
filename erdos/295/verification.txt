@@ -1,0 +1,20 @@
+Completed local exhaustive searches, 2026-11-27 (Pacific time).
+The first line in each pair is from denominator_product.cpp. The second is from bounded_prefix_audit.cpp.
+Both programs print their final counters only after completing all work.
+
+minimum=18 terms=33 found=0 prefixes=721546366 single-term checks=410 wide two-term checks=28584
+minimum=18 terms=33 third-last-bound=1888 prefixes=618648731 exact-pair-calls=2146921 hits=0
+
+minimum=19 terms=35 found=0 prefixes=7947035898 single-term checks=9903 wide two-term checks=835551
+minimum=19 terms=35 third-last-bound=272583 prefixes=8679478672 exact-pair-calls=46357353 hits=0
+
+minimum=20 terms=36 found=0 prefixes=107796487 single-term checks=5 wide two-term checks=584
+minimum=20 terms=36 third-last-bound=309 prefixes=239703226 exact-pair-calls=102763 hits=0
+
+minimum=21 terms=38 found=0 prefixes=1369013745 single-term checks=159 wide two-term checks=22697
+minimum=21 terms=38 third-last-bound=726 prefixes=3455282044 exact-pair-calls=2405504 hits=0
+
+SHA-256 of the source files in this directory (LF line endings):
+7d1cafc3b8f225cbb4d3a43365c34041a866a66c97b2e854a83dc2924feea663  denominator_product.cpp
+81094c82310f8891047676e2c9618b1ae61bd5d668ce795ba16078a0fb30b2c3  bounded_prefix_audit.cpp
+1c94158b3c4f641c44d4c90890ebb5cf01ccecedb73ae4b080e9a96261d9bef8  Certificate.lean

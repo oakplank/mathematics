@@ -1,0 +1,71 @@
+# Erdős #295 · The minimum at cutoff 21 is exactly 39
+
+Jacob Branch ([@oakplank](https://github.com/oakplank)), November 2026.
+
+How many distinct fractions of the form $1/d$, with every denominator at least 21, does it take to add up to exactly 1? The minimum is **39**. Kyunghan Bae published a list of 39 that works. We supplied the missing lower bound. Two separately implemented searches excluded all shorter lists, with no imposed limit on their largest denominator. The November 20 report gave the interval 36 through 39. The asymptotic question in Erdős #295 remains open. [Earlier report](https://www.erdosproblemaday.com/day/295-k17-exact) · [Bae's upper certificates](https://github.com/qorud02/erdos-295-k18/blob/f1edd92177bb2fda9910d802c2e4b018fb595d9b/certificates-extension.json)
+
+**Prior work checked on November 27, 2026.** OEIS A192881 requires the first denominator to equal the cutoff. Our exclusion covers every starting denominator at least 21, and Bae's example starts at 21. Thus the same minimum applies to both definitions. The OEIS source credits Max Alekseyev with the values 34 and 36 at 18 and 19 on October 26. Both the dated source export and the official data file end at 19. We reproduced those two values under the allowed-minimum definition. We found no previous exact value for 21 in the sources checked. [Dated OEIS source](https://github.com/oeis/oeisdata/blob/57bbd254e161585873f56950ff19ba6dc4aeb66c/seq/A192/A192881.seq) · [Official data](https://oeis.org/A192881/b192881.txt) · [Bae's release](https://github.com/qorud02/erdos-295-k18/tree/v1.2.0)
+
+Excluding one length rules out every shorter list at the same cutoff. Split its largest denominator $d$ using $1/d=1/(d+1)+1/(d(d+1))$. For $d\ge2$ the new denominators are distinct and larger than every surviving denominator. Repeating the split would produce a list of the excluded length.
+
+## How the exhaustive checks work
+
+**First search.** Take the denominators in increasing order. After fixing a prefix, let $r$ be the sum still needed and let $s$ be the number of remaining terms. A prime dividing just one denominator in the prefix must divide a denominator in the remaining list. To see this, clear denominators using their least common multiple. If that prime divided only one denominator in the whole list, exactly one summand would be nonzero modulo the prime. The sum cannot then equal the common multiple. The product $P$ of the tracked primes with this property therefore divides the product of the remaining denominators.
+
+If the next denominator is at least $d$, an upper bound on the remaining sum is
+
+$$\sum_{j=0}^{s-2}\frac1{d+j}
++\min\left(\frac1{d+s-1},\frac{d(d+1)\cdots(d+s-2)}P\right).$$
+
+Lower each of the smallest $s-1$ denominators to its individual minimum and increase the largest to preserve the product. The reciprocal sum can only increase. For $0<u\le a\le b$, the increase from replacing $a,b$ by $u,ab/u$ is $(a-u)(b-u)/(uab)\ge0$. This proves the bound. If it falls below the required sum, skip the whole branch. The integer code rounds partial sums outward. At the last term it checks whether the denominator interval contains an allowed multiple of the remaining primes. It decides surviving candidates with exact rational arithmetic. [First verifier](denominator_product.cpp)
+
+**Second search.** At cutoff 18 the largest sum of any 30 terms is the sum of the reciprocals from 18 through 47. Its deficit below 1 is positive. Three terms must fill that gap, so the third-largest denominator is at most 1,888. Only the last two may exceed this bound. The same argument bounds the third-largest denominator by 726 for 38 terms at cutoff 21.
+
+The second program obtains prime divisors from the exact reduced residual at a fixed search depth. As long as later chosen denominators avoid these primes, their product must divide the product of the $s$ remaining denominators. At least one is therefore at least the $s$-th root of this product. The program uses this root bound to limit the first denominator of the last pair. For a positive reduced remainder $a/b$, the two-term check ranges over $b/a<x<2b/a$ subject to the required minimum. For each possible $x$, it asks whether $bx/(ax-b)$ is an integer greater than $x$. Broad intervals are handled with arbitrary-size integers. If the harmonic deficit before the last three terms is nonpositive, the program first bounds the fourth-largest denominator using the positive deficit before the last four terms. It then finds the smallest strictly positive deficit over all admissible prefixes ending at that fourth-largest denominator. These prefixes form a finite set. The smallest deficit gives a finite bound for the third-largest denominator. The full runs are recorded below. [Second verifier](bounded_prefix_audit.cpp)
+
+**Authorship.** Jacob Branch directed the investigation. OpenAI Codex (GPT-6.2 Astra) developed the search arguments, wrote and ran both C++ verifiers, and prepared the Lean checks and this note. Both programs were written in the same AI-assisted investigation. Independent reproduction is welcome.
+
+**Formal verification.** Lean checks the four published upper certificates as exact rational sums, including length, strict order and first denominator. It also checks the product-preserving inequality and the splitting identity. The lower bounds are computational proofs from the C++ enumerations. [Lean source](Certificate.lean)
+
+The exact two-term identity and the quadratic bound used for wide intervals are established search techniques. Bae documents both in his search notes. Credit for the known expansions belongs to Bae and the earlier constructors he cites. [Bae's search notes](https://github.com/qorud02/erdos-295-k18/blob/f1edd92177bb2fda9910d802c2e4b018fb595d9b/SEARCH_STATUS.md) · [Construction history](https://github.com/qorud02/erdos-295-k18/blob/f1edd92177bb2fda9910d802c2e4b018fb595d9b/EXTENSION.md)
+
+## Reproduce
+
+On Linux with GCC, OpenMP and the GMP development package, run these commands in this directory.
+
+```sh
+g++ -O3 -std=c++17 -fopenmp denominator_product.cpp -lgmpxx -lgmp -o product
+g++ -O3 -std=c++17 -fopenmp bounded_prefix_audit.cpp -lgmpxx -lgmp -o audit
+./product 18 33 4
+./audit 18 33 4
+./product 19 35 4
+./audit 19 35 4
+./product 20 36 4
+./audit 20 36 4
+./product 21 38 4
+./audit 21 38 4
+```
+
+The arguments are the minimum denominator, the exact number of terms, and the number of threads. A completed negative run prints `found=0` or `hits=0`. An interrupted run gives no verdict. For a positive control use minimum 4 and 8 terms, which both programs accept. For a previously established negative control use minimum 18 and 32 terms. The Lean file was checked with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. With Lean installed via elan, run the following in this directory.
+
+```sh
+lake exe cache get
+lake env lean -DwarningAsError=true Certificate.lean
+```
+
+## Completed checks
+
+| Minimum denominator | Length excluded | First verifier prefixes | Second verifier prefixes | Conclusion using Bae's example |
+|---:|---:|---:|---:|---|
+| 18 | 33 | 721,546,366 | 618,648,731 | Exactly 34 |
+| 19 | 35 | 7,947,035,898 | 8,679,478,672 | Exactly 36 |
+| 20 | 36 | 107,796,487 | 239,703,226 | 37 or 38 |
+| 21 | 38 | 1,369,013,745 | 3,455,282,044 | Exactly 39 |
+
+At cutoff 20 the two programs also attempted 37 terms. Neither traversal completed within its time limit. The certified interval is 37 through 38. Repeating either traversal without a checkpoint risks losing the same work. A future search should split the long branches and save completed parts, or use a different exact method for the final pair. [Completed outputs and source hashes](verification.txt)
+
+The first verifier used a 53-bit power-of-two scale. The second used a decimal scale of $10^{15}$ and partitioned at 24 chosen denominators. A coarser run of the second verifier independently reproduced the exclusion at cutoff 18. Exact rational sums and integer sums over the least common multiple agreed for all four prior upper certificates.
+
+**Third check at 18.** The earlier authors supplied a general verifier for their prior exclusion of 32 terms. We compiled their source unchanged and ran it at 33 terms. It reported no solution after 4,475,959,477 states, 71,395,399,465 scanned candidates and 173,664,211 divisor candidates. For all 17 states that relied on divisor enumeration, trial division verified that every listed factor was prime and that the factors multiplied to the stated denominator. As a control, the same binary reproduced the published counts at 31 terms. [Unmodified verifier, pinned source](https://github.com/pw/erdosproblemaday-verification/blob/5b3b73db0f05e2534f8c979a293dee2ec8854c11/295/k18/verify_k18_gmp.cpp) · [Full result log](upstream-18-33.txt)
+
+To repeat the third check, compile the linked source with `g++ -O3 -std=c++17 -pthread verify_k18_gmp.cpp -lgmpxx -lgmp -o verify_gmp`, then run `./verify_gmp 18 33 6 23`. This external program uses exit code 20 for a completed exclusion.

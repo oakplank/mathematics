@@ -1,0 +1,183 @@
+// Independent verifier with a proved bound on every term except the last two.
+// g++ -O3 -fopenmp bounded_prefix_audit.cpp -lgmpxx -lgmp -o audit
+#include <gmpxx.h>
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <functional>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <vector>
+
+using Word = std::uint64_t;
+constexpr Word unit=1000000000000000ULL;
+constexpr int base_primes[]={11,13,17,19,23,29,31,37,41,43,47,53};
+constexpr int masks=1<<12;
+int cut, length, last_small, fourth_bound, checkpoint;
+std::vector<Word> weight, cumulative;
+std::vector<int> drop;
+std::array<std::array<Word,49>,masks> max_final_weight;
+using Prefix=std::vector<int>;
+std::vector<Prefix> starts;
+struct Counts { Word prefixes=0, exact_pairs=0, hits=0; };
+
+mpq_class remainder(const Prefix& prefix) {
+    mpq_class residual(1);
+    for (int d:prefix) residual-=mpq_class(1,d);
+    return residual;
+}
+
+bool exact_pair(const Prefix& prefix, Word first, Word last) {
+    mpq_class r=remainder(prefix);
+    if (r<=0) return false;
+    mpz_class a=r.get_num(), b=r.get_den(), lo=b/a+1, hi=(2*b-1)/a;
+    if (lo<first) lo=first;
+    if (last!=UINT64_MAX && hi>last) hi=last;
+    if (lo>hi) return false;
+    // b divides x*y. Since x<=hi, this gives 1/y<=hi/b.
+    // Hence a/b <= 1/x+hi/b, or x <= b/(a-hi) when a>hi.
+    if (a>hi) {
+        mpz_class limit=b/(a-hi);
+        if (hi>limit) hi=limit;
+    }
+    for (mpz_class x=lo; x<=hi; ++x) {
+        mpz_class numerator=b*x, denominator=a*x-b;
+        if (mpz_divisible_p(numerator.get_mpz_t(),denominator.get_mpz_t()))
+            return true;
+    }
+    return false;
+}
+
+void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition) {
+    int used=prefix.size(), left=length-used;
+    if (partition && used==checkpoint) { starts.push_back(prefix); return; }
+    ++counts.prefixes;
+    // M*r lies between M-total-used and M-total. All small input weights
+    // are rounded down. Bounds get wider as more terms are used.
+    if (total>=unit) return;
+    Word high=unit-total, low=high>Word(used)?high-used:0;
+    Word begin=prefix.empty()?cut:prefix.back()+1;
+    begin=std::max(begin,unit/high+1);
+    if (left==2) {
+        // The largest denominator must reach the precomputed integer root.
+        // Independent bound on x from r<=1/x+1/root, and from x<2/r.
+        Word cap=max_final_weight[mask][2];
+        Word end=low?2*unit/low:UINT64_MAX;
+        if (low>cap) end=std::min(end,unit/(low-cap));
+        if (begin>end) return;
+        if (end-begin>4096 || end>unit) {
+            ++counts.exact_pairs;
+            counts.hits+=exact_pair(prefix,begin,end);
+            return;
+        }
+        for (Word x=begin; x<=end; ++x) {
+            Word floor_x=unit/x;
+            Word tail_high=high-floor_x;
+            if (!tail_high) continue;
+            Word tail_low=low>floor_x+1?low-floor_x-1:0;
+            // Can the remaining interval contain the reciprocal of any integer?
+            Word smallest_y=std::max(x+1,(unit+tail_high-1)/tail_high);
+            if (tail_low && smallest_y>unit/tail_low) continue;
+            ++counts.exact_pairs;
+            if (exact_pair(prefix,x,x)) ++counts.hits;
+        }
+        return;
+    }
+    Word upper=left>=4?fourth_bound:last_small;
+    for (Word x=begin; x<=upper; ++x) {
+        Word head,next,largest;
+        int remove;
+        if (x+left-1<weight.size()) {
+            head=cumulative[x+left-2]-cumulative[x-1]+left-1;
+            next=weight[x]; largest=weight[x+left-1]+1; remove=drop[x];
+        } else {
+            next=unit/x; head=left-1; largest=unit/(x+left-1)+1;
+            for (int j=0; j<left-1; ++j) head+=unit/(x+j);
+            remove=0;
+            for (int j=0; j<12; ++j) if (x%base_primes[j]==0) remove|=1<<j;
+        }
+        Word tail=std::min(largest,max_final_weight[mask][left]);
+        if (head+tail<low) break;
+        prefix.push_back(x);
+        visit(prefix,total+next,mask & ~remove,counts,partition);
+        prefix.pop_back();
+    }
+}
+
+mpq_class least_positive_gap(int bound) {
+    // Any prefix ending at the fourth-largest term lies in [cut,bound].
+    // Use their common denominator to find the closest sum strictly below 1.
+    mpz_class common(1);
+    for (int i=cut; i<=bound; ++i)
+        mpz_lcm_ui(common.get_mpz_t(),common.get_mpz_t(),i);
+    std::vector<mpz_class> w(bound+1), prefix_sum(bound+1);
+    for (int i=cut;i<=bound;++i) {
+        w[i]=common/i;
+        prefix_sum[i]=prefix_sum[i-1]+w[i];
+    }
+    mpz_class best=common;
+    std::function<void(int,int,mpz_class)> visit_gap =
+        [&](int start,int slots,mpz_class residual) {
+            if (!slots) { if (residual<best) best=residual; return; }
+            for (int i=start;i+slots-1<=bound;++i) {
+                if (residual-prefix_sum[i+slots-1]+prefix_sum[i-1]>=best) break;
+                if (w[i]<residual) visit_gap(i+1,slots-1,residual-w[i]);
+            }
+        };
+    visit_gap(cut,length-3,common);
+    mpq_class out(best,common); out.canonicalize();
+    return out;
+}
+
+int main(int argc,char** argv) {
+    if (argc!=4) return 2;
+    cut=std::stoi(argv[1]); length=std::stoi(argv[2]); int workers=std::stoi(argv[3]);
+    if (cut<2 || length<4 || length>48 || workers<1) return 2;
+    mpq_class gap(1);
+    for (int d=cut; d<cut+length-3; ++d) gap-=mpq_class(1,d);
+    mpq_class earlier=gap+mpq_class(1,cut+length-4);
+    if (earlier<=0) { std::cerr<<"No four-term gap: no verdict.\n"; return 2; }
+    mpz_class fourth=4*earlier.get_den()/earlier.get_num();
+    if (fourth>1000000) return 2;
+    fourth_bound=fourth.get_ui();
+    if (gap<=0) gap=least_positive_gap(fourth_bound);
+    // Before the last three terms the residual is at least gap. The first
+    // of those three is at most floor(3/gap), so every earlier choice is too.
+    mpz_class limit=3*gap.get_den()/gap.get_num();
+    if (limit>INT32_MAX) return 2;
+    last_small=limit.get_ui(); checkpoint=std::min(24,length-2);
+    weight.resize(std::max(fourth_bound,std::min(last_small,16384))+length+1);
+    cumulative.resize(weight.size());
+    drop.resize(weight.size());
+    for (int d=1; d<(int)weight.size(); ++d) {
+        weight[d]=unit/d; cumulative[d]=cumulative[d-1]+weight[d];
+        for (int j=0; j<12; ++j) if (d%base_primes[j]==0) drop[d]|=1<<j;
+    }
+    for (int mask=0; mask<masks; ++mask) {
+        Word product=1;
+        for (int j=0; j<12; ++j) if ((mask>>j)&1) product*=base_primes[j];
+        for (int t=2; t<=length; ++t) {
+            int bits=63-__builtin_clzll(product);
+            Word root=Word(1)<<(bits/t);
+            max_final_weight[mask][t]=(unit+root-1)/root;
+        }
+    }
+    Prefix empty;
+    Counts initial;
+    visit(empty,0,0,initial,true);
+    Word visited=initial.prefixes, calls=0, hits=0;
+    #pragma omp parallel for num_threads(workers) schedule(dynamic) reduction(+:visited,calls,hits)
+    for (std::size_t i=0; i<starts.size(); ++i) {
+        Prefix p=starts[i]; Word sum=0; int mask=0;
+        mpz_class b=remainder(p).get_den();
+        for (int j=0; j<12; ++j)
+            if (mpz_divisible_ui_p(b.get_mpz_t(),base_primes[j])) mask|=1<<j;
+        for (int d:p) sum+=unit/d;
+        Counts c; visit(p,sum,mask,c,false);
+        visited+=c.prefixes; calls+=c.exact_pairs; hits+=c.hits;
+    }
+    std::cout<<"minimum="<<cut<<" terms="<<length<<" third-last-bound="<<last_small
+             <<" prefixes="<<visited<<" exact-pair-calls="<<calls<<" hits="<<hits<<"\n";
+    return hits?10:0;
+}
