@@ -6,6 +6,10 @@ Jacob Branch directed the investigation. OpenAI Codex developed the multiplicity
 
 **Theorem.** For every prime $p$, every point of $K_p$ is a limit of distinct simple zeros of factorial series. In particular, $K_p$ is perfect. This answers the question Nathan Durfee asks immediately after Proposition 11.16 in his October 2026 note on Erdős problem 404. [Durfee, §11.2, fixed revision](https://github.com/AstroCat93/erdos-404-research/blob/34fbac84c009607b87a970dd72713b95a5cc41bd/note.md?plain=1#L1994-L2049)
 
+## Multiple zeros away from −2
+
+The word supported at indices 0 and 4 answers the other question after Durfee’s Proposition 11.16. Its two double zeros exist exactly at primes congruent to 1 or 4 modulo 5. [One-page proof](multiple-zeros.pdf) · [Proof and credits](multiple-zeros.md) · [Lean verification](QuarticWord.lean) · [Related three-zero bound at 2](two-adic-zero-count.md)
+
 ## What the theorem says
 
 Two $p$-adic integers are close when they agree modulo a large power of $p$. Write $\pi_0(x)=1$ and $\pi_j(x)=(x+1)\cdots(x+j)$. For an ordinary positive integer $a$, these products give $(a+j)!/a!$. Thus the functions below extend the normalized sums of distinct factorials in the original problem. [Erdős problem 404](https://www.erdosproblems.com/404)

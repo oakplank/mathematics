@@ -1,0 +1,1 @@
+minimum=24 terms=43 threshold=74 above=3 found=0 prefixes=97701662 exact=0 wide=6886

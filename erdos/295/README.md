@@ -4,6 +4,12 @@ Jacob Branch ([@oakplank](https://github.com/oakplank)), November 2026.
 
 Let $k(N)$ be the fewest distinct fractions $1/d$, with integer denominators $d\ge N$, that add to exactly 1. We find $k(20)=37$ and $k(22)=41$. Our earlier result was $k(21)=39$. Each minimum refers to a different set of allowed denominators. The general question about the growth of $k(N)$ remains open. [Tracker’s earlier bounds](https://www.erdosproblemaday.com/day/295-k17-exact)
 
+## Typical length and denominator growth
+
+For almost every cutoff $N$, the minimum exceeds $(e-1)N$ by an amount of order $\log N$. At these cutoffs every shortest representation also contains a chain of order $\log N$ denominators, each exceeding the square of its predecessor. The companion gives bounds across entire intervals. The full analytic proofs await independent review. [Preprint PDF](typical-excess.pdf) · [Proof text](typical-excess.md) · [Companion PDF](local-estimates.pdf) · [Companion text](local-estimates.md)
+
+Lean checks separate steps in the proof. From this directory run `lake exe cache get`, then `lake env lean -DwarningAsError=true HeightLevels.lean`. The same command checks [interval divisibility](IntervalLcm.lean), [endpoint arithmetic](Endpoint.lean), [core error bounds](CoreHeight.lean), [tail groups](TailGroups.lean), [packing](ProfilePacking.lean), [inverse scales](ScaleRatio.lean) and [local heights](LocalHeight.lean).
+
 ## Cutoff 20 takes 37 fractions
 
 Kyunghan Bae published a 38-term expansion. We found two 37-term expansions. One uses every denominator from 20 through 42, followed by 44, 45, 48, 50, 51, 52, 54, 55, 60, 62, 65, 87, 1976436 and 112165995770400. With common denominator 219060189739591200, its numerators add to exactly 219060189739591200. Two separately implemented exhaustive searches ruled out 36 terms. Splitting the largest denominator, as shown below, excludes every shorter list. [Bae’s certificates](https://github.com/qorud02/erdos-295-k18/blob/f1edd92177bb2fda9910d802c2e4b018fb595d9b/certificates-extension.json) · [Our two lists](Certificate.lean)
