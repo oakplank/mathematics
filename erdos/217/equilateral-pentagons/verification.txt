@@ -1,0 +1,132 @@
+Python 3.13.14, python-flint 0.9.0
+
+7299b12fe8dc97b4e423a9887c016351eb0803260b130b9751867f0516ff7da5  pentagon_curves.py
+
+54cb30f2df795647427fb6a4558fcca961697c7e556c9e46d9c0e26552e0e20c  right_angle_exceptions.py
+
+cff897dc92aa9c1478af3b7b49d029f72082371d5bff0b6aad8f7a6d2fe4f56d  pentagon_ambiguity.py
+
+f88a800f453d6a75edf19bb37c9c80b2f6127dc575f96b399efe50054820294b  eighteen.py
+
+$ controls.py
+Repeated lengths by row: 4 4 4 3 3. Total 18 of 25.
+Distinct distances on the ten points: 18
+All 120 triangle and 210 circle determinants pass modulo 149 at u=48.
+Three actual four-spoke words pass the projection cover at p = 71 and a,b = 14 37 . The omitted original passes the relaxed equations.
+Strict local checks reject the original and four equal radii. The latter also fails the cubic projection.
+Independent local tests agree on all 6480 words. Vertical-coefficient and sheet-switch controls pass.
+
+$ graphs.py
+path {((3, 4, 4, 4, 4), 4): 16, ((4, 4, 4, 4, 4), 5): 8}
+triangle {((4, 4, 4, 4, 4), 4): 24}
+
+$ sharp.py
+Sharp example: 3 distinct missed vertices (E,D,A); row counts 4,4,4,3,3.
+120 nonzero area and 210 nonzero circle determinants. No directed core edges meet at 60 or 120 degrees.
+Squared lengths on ten points: 18 with multiplicities [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 3, 3, 5, 5, 6, 10]
+
+$ project.py
+100 2.58
+200 7.38
+300 15.32
+400 27.03
+500 33.62
+600 44.35
+700 49.42
+800 56.47
+900 64.23
+1000 73.47
+1100 81.49
+1200 94.68
+Projected 1223 of 1296 words. 96.28 seconds
+$ curves.py
+Omitted 4 factors 33 with a strict moving star 4 seconds 16.0
+Omitted 3 factors 31 with a strict moving star 4 seconds 27.1
+Omitted 2 factors 32 with a strict moving star 4 seconds 43.9
+Omitted 1 factors 31 with a strict moving star 4 seconds 54.2
+Omitted 0 factors 31 with a strict moving star 4 seconds 75.8
+Roles per curve {2: 3, 1: 14} switch covers 39
+$ isolated.py
+Rows 200 {'boxes': 8808, 'seed': 380, 'supports 1': 80, 'supports 5': 62, 'supports 3': 24, 'supports 2': 63, 'supports 4': 7} unresolved 215 seconds 0.3
+Rows 400 {'boxes': 27858, 'seed': 1085, 'supports 1': 524, 'supports 5': 143, 'supports 3': 73, 'supports 2': 128, 'supports 4': 14} unresolved 363 seconds 1.2
+Rows 600 {'boxes': 50396, 'seed': 1684, 'supports 1': 884, 'supports 5': 217, 'supports 3': 89, 'supports 2': 218, 'supports 4': 19} unresolved 498 seconds 2.1
+Rows 800 {'boxes': 65958, 'seed': 2176, 'supports 1': 1215, 'supports 5': 239, 'supports 3': 123, 'supports 2': 281, 'supports 4': 29} unresolved 564 seconds 2.7
+Rows 1000 {'boxes': 87000, 'seed': 2663, 'supports 1': 1479, 'supports 5': 280, 'supports 3': 152, 'supports 2': 399, 'supports 4': 29} unresolved 641 seconds 3.6
+Rows 1200 {'boxes': 104940, 'seed': 3204, 'supports 1': 1892, 'supports 5': 317, 'supports 3': 180, 'supports 2': 431, 'supports 4': 32} unresolved 709 seconds 4.6
+Final {'boxes': 107180, 'seed': 3274, 'supports 1': 1948, 'supports 5': 322, 'supports 3': 180, 'supports 2': 438, 'supports 4': 34} unresolved Counter({'sites': 356, 'palette': 352, 'closure': 8}) seconds 4.8
+$ isolated.py --switch
+Final {'boxes': 472, 'seed': 67, 'supports 5': 5, 'supports 4': 2, 'supports 2': 7, 'supports 1': 12, 'supports 3': 9} unresolved Counter({'palette': 32, 'sites': 7, 'closure': 1}) seconds 0.0
+$ crossings.py
+{'intersections': 58} distinct root boxes 904 remaining Counter()
+$ certify.py isolated-remainder.json
+100 {'equal core lengths': 76, 'tangent or coincident circle centers': 1, 'core incidence 3': 21, '1 possible missed vertices': 1, '2 possible missed vertices': 1} sec 0.1
+200 {'equal core lengths': 130, 'tangent or coincident circle centers': 1, 'core incidence 3': 42, '1 possible missed vertices': 9, '2 possible missed vertices': 5, '3 possible missed vertices': 8, '0 possible missed vertices': 5} sec 0.2
+300 {'equal core lengths': 184, 'tangent or coincident circle centers': 3, 'core incidence 3': 54, '1 possible missed vertices': 24, '2 possible missed vertices': 13, '3 possible missed vertices': 12, '0 possible missed vertices': 10} sec 0.4
+400 {'equal core lengths': 223, 'tangent or coincident circle centers': 3, 'core incidence 3': 73, '1 possible missed vertices': 48, '2 possible missed vertices': 17, '3 possible missed vertices': 20, '0 possible missed vertices': 16} sec 0.6
+500 {'equal core lengths': 259, 'tangent or coincident circle centers': 5, 'core incidence 3': 78, '1 possible missed vertices': 82, '2 possible missed vertices': 33, '3 possible missed vertices': 20, '0 possible missed vertices': 23} sec 0.9
+600 {'equal core lengths': 316, 'tangent or coincident circle centers': 7, 'core incidence 3': 92, '1 possible missed vertices': 107, '2 possible missed vertices': 33, '3 possible missed vertices': 20, '0 possible missed vertices': 25} sec 1.0
+700 {'equal core lengths': 345, 'tangent or coincident circle centers': 8, 'core incidence 3': 97, '1 possible missed vertices': 154, '2 possible missed vertices': 46, '3 possible missed vertices': 20, '0 possible missed vertices': 30} sec 1.3
+Exact 716 {'equal core lengths': 352, 'tangent or coincident circle centers': 8, 'core incidence 3': 102, '1 possible missed vertices': 154, '2 possible missed vertices': 46, '3 possible missed vertices': 20, '0 possible missed vertices': 34} sec 1.4
+Survivors []
+$ certify.py switch-isolated-remainder.json
+Exact 40 {'equal core lengths': 32, 'core incidence 3': 7, 'tangent or coincident circle centers': 1} sec 0.0
+Survivors []
+$ certify.py curve-isolated-remainder.json
+Exact 0 {} sec 0.0
+Survivors []
+
+$ project.py --audit
+100 4.35
+200 10.17
+300 18.73
+400 30.06
+500 40.19
+600 53.76
+700 67.6
+800 84.12
+900 99.14
+1000 109.68
+1100 120.82
+1200 134.12
+Projected 1223 of 1296 words. 136.23 seconds
+$ curves.py --audit
+Omitted 4 factors 32 with a strict moving star 4 seconds 5.7
+Omitted 3 factors 31 with a strict moving star 4 seconds 12.1
+Omitted 2 factors 32 with a strict moving star 4 seconds 20.8
+Omitted 1 factors 31 with a strict moving star 4 seconds 27.4
+Omitted 0 factors 31 with a strict moving star 4 seconds 36.9
+Roles per curve {2: 3, 1: 14} switch covers 39
+$ isolated.py --audit
+Rows 200 {'boxes': 5772, 'seed': 372, 'supports 2': 63, 'supports 1': 84, 'supports 3': 24, 'supports 5': 65, 'supports 4': 4} unresolved 202 seconds 0.3
+Rows 400 {'boxes': 18346, 'seed': 958, 'supports 2': 196, 'supports 1': 359, 'supports 3': 61, 'supports 5': 117, 'supports 4': 4} unresolved 344 seconds 0.9
+Rows 600 {'boxes': 29942, 'seed': 1466, 'supports 2': 254, 'supports 1': 689, 'supports 3': 95, 'supports 5': 145, 'supports 4': 16} unresolved 432 seconds 1.6
+Rows 800 {'boxes': 44086, 'seed': 2034, 'supports 2': 346, 'supports 1': 1043, 'supports 3': 111, 'supports 5': 221, 'supports 4': 21} unresolved 541 seconds 2.4
+Rows 1000 {'boxes': 57880, 'seed': 2645, 'supports 2': 401, 'supports 1': 1469, 'supports 3': 153, 'supports 5': 278, 'supports 4': 26} unresolved 630 seconds 3.5
+Rows 1200 {'boxes': 71126, 'seed': 3194, 'supports 2': 438, 'supports 1': 1870, 'supports 3': 177, 'supports 5': 330, 'supports 4': 31} unresolved 717 seconds 4.4
+Final {'boxes': 73126, 'seed': 3276, 'supports 2': 438, 'supports 1': 1946, 'supports 3': 179, 'supports 5': 330, 'supports 4': 31} unresolved Counter({'sites': 361, 'palette': 352, 'closure': 8}) seconds 4.5
+$ isolated.py --switch --audit
+Final {'boxes': 442, 'seed': 80, 'supports 5': 6, 'supports 1': 9, 'supports 3': 8, 'supports 2': 13} unresolved Counter({'palette': 44, 'sites': 6, 'closure': 2}) seconds 0.0
+$ crossings.py --audit
+{'intersections': 58, 'four moving roles': 4, 'fewer than four actual roles': 8} distinct root boxes 832 remaining Counter()
+$ certify.py audit-isolated-remainder.json
+100 {'tangent or coincident circle centers': 1, 'equal core lengths': 66, '3 possible missed vertices': 4, 'core incidence 3': 28, '0 possible missed vertices': 1} sec 0.1
+200 {'tangent or coincident circle centers': 1, 'equal core lengths': 130, '3 possible missed vertices': 8, 'core incidence 3': 42, '0 possible missed vertices': 5, '1 possible missed vertices': 9, '2 possible missed vertices': 5} sec 0.2
+300 {'tangent or coincident circle centers': 2, 'equal core lengths': 196, '3 possible missed vertices': 8, 'core incidence 3': 48, '0 possible missed vertices': 7, '1 possible missed vertices': 34, '2 possible missed vertices': 5} sec 0.4
+400 {'tangent or coincident circle centers': 2, 'equal core lengths': 248, '3 possible missed vertices': 8, 'core incidence 3': 66, '0 possible missed vertices': 7, '1 possible missed vertices': 64, '2 possible missed vertices': 5} sec 0.7
+500 {'tangent or coincident circle centers': 6, 'equal core lengths': 287, '3 possible missed vertices': 12, 'core incidence 3': 80, '0 possible missed vertices': 16, '1 possible missed vertices': 82, '2 possible missed vertices': 17} sec 0.9
+600 {'tangent or coincident circle centers': 7, 'equal core lengths': 305, '3 possible missed vertices': 20, 'core incidence 3': 98, '0 possible missed vertices': 25, '1 possible missed vertices': 116, '2 possible missed vertices': 29} sec 1.3
+700 {'tangent or coincident circle centers': 8, 'equal core lengths': 339, '3 possible missed vertices': 20, 'core incidence 3': 107, '0 possible missed vertices': 34, '1 possible missed vertices': 146, '2 possible missed vertices': 46} sec 1.6
+Exact 721 {'tangent or coincident circle centers': 8, 'equal core lengths': 352, '3 possible missed vertices': 20, 'core incidence 3': 107, '0 possible missed vertices': 34, '1 possible missed vertices': 154, '2 possible missed vertices': 46} sec 1.7
+Survivors []
+$ certify.py audit-switch-isolated-remainder.json
+Exact 52 {'equal core lengths': 44, 'core incidence 3': 4, 'tangent or coincident circle centers': 2, '0 possible missed vertices': 2} sec 0.1
+Survivors []
+$ certify.py audit-curve-isolated-remainder.json
+Exact 0 {} sec 0.0
+Survivors []
+
+Identical 17 moving-curve role sets and 1223 input words. Both checks exclude four missed vertices.
+Elapsed wall time 184.8 seconds.
+
+
+Integer-coordinate-polynomial replay: irreducible mod 7, real root, 3 different misses, 18/25 matches, 18 distances; all 330 general-position checks pass.
