@@ -4,6 +4,10 @@ Jacob Branch ([@oakplank](https://github.com/oakplank)), November 2026.
 
 Let $k(N)$ be the fewest distinct fractions $1/d$, with integer denominators $d\ge N$, that add to exactly 1. We find $k(20)=37$ and $k(22)=41$. Our earlier result was $k(21)=39$. Each minimum refers to a different set of allowed denominators. The general question about the growth of $k(N)$ remains open. [Tracker’s earlier bounds](https://www.erdosproblemaday.com/day/295-k17-exact)
 
+## How often the minimum rises by one or two
+
+Raising the cutoff by one increases the minimum by one with density $3-e$ and by two with density $e-2$. Three consecutive one-steps have density zero. [Paper (PDF)](successive-cutoffs/step-frequencies.pdf) · [Proof and checks](successive-cutoffs/README.md)
+
 ## Typical length and denominator growth
 
 For almost every cutoff $N$, the minimum exceeds $(e-1)N$ by an amount of order $\log N$. At these cutoffs every shortest representation also contains a chain of order $\log N$ denominators, each exceeding the square of its predecessor. The companion gives bounds across entire intervals. One external AI referee read the main paper and checked its main steps. The 29 November revision corrects the coefficient in §§5 and 7. The companion had a lighter review. Both papers await human specialist review. [Referee report](https://www.erdosproblemaday.com/submission/6pv6gh) [Preprint PDF](typical-excess.pdf) · [Proof text](typical-excess.md) · [Companion PDF](local-estimates.pdf) · [Companion text](local-estimates.md)
