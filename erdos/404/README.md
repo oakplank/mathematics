@@ -73,3 +73,11 @@ lake env lean -DwarningAsError=true Multiplicity.lean
 Lean prints the axiom dependencies for `FactorialZeros.multiplicity_bound` and `FactorialZeros.sharp_at_two`. Both use only `propext`, `Classical.choice` and `Quot.sound`.
 
 A search of Durfee's main note, his alternate research branch, work linked from Kitamura's repositories, and indexed sources turned up no earlier solution to the all-primes perfection question. The alternate branch gives a multiplicity bound on a specified set at $p=2$. This note has not received external review. [Alternate branch, Lemma 11.6](https://github.com/AstroCat93/erdos-404-research/blob/432021f5dd22008ad3982d08797e7d3fa1c62c26/note.md?plain=1#L1966)
+
+## Dimension and positive measure
+
+New preprints by Jacob Branch with OpenAI Codex address conjectures of Nathan Durfee about the set of $p$-adic starts that admit unlimited factorial cancellation. At two we give a full-dimension proof. At every odd prime we give a positive-measure proof, including the primes 3 and 5. The latter result implies a positive density of ordinary integer starts when the required gain grows with the start. Whether a single positive integer start has unlimited gain remains open. The analytic arguments await independent expert review. [Dyadic dimension](dimension-one.md) · [Odd-prime dimension](odd-prime-dimension.md) · [Positive measure and ordinary starts](odd-prime-positive-measure.md) · [Durfee's conjecture and previous results](https://github.com/AstroCat93/erdos-404-research/blob/432021f5dd22008ad3982d08797e7d3fa1c62c26/note.md)
+
+[Finite certificate at a fixed start](fixed-start-gate.md) gives $f(1,10007)>10^{32}$. Further notes give [dyadic subsum estimates](dyadic-factorial-subsums.md), [global density bounds](global-density.md), [the low-slope case](global-density-low-slope.md), [weighted root estimates](weighted-roots.md), [random-word roots](random-word-roots.md), and [a five-adic random tail](five-adic-random-tails.md). Selected local claims have Lean proofs. [Shell lift](OddShellLift.lean) · [Signed pairs](SignedPairs.lean) · [Global density lemmas](GlobalDensity.lean) · [Dyadic subsum lemmas](DyadicSubsum.lean)
+
+[Download the paper (PDF)](odd-prime-positive-measure.pdf)

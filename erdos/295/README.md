@@ -97,3 +97,9 @@ The first verifier used a 53-bit power-of-two scale. The second used a decimal s
 **Third check at 18.** The earlier authors supplied a general verifier for their prior exclusion of 32 terms. We compiled their source unchanged and ran it at 33 terms. It reported no solution after 4,475,959,477 states, 71,395,399,465 scanned candidates and 173,664,211 divisor candidates. For all 17 states that relied on divisor enumeration, trial division verified that every listed factor was prime and that the factors multiplied to the stated denominator. As a control, the same binary reproduced the published counts at 31 terms. [Unmodified verifier, pinned source](https://github.com/pw/erdosproblemaday-verification/blob/5b3b73db0f05e2534f8c979a293dee2ec8854c11/295/k18/verify_k18_gmp.cpp) · [Full result log](upstream-18-33.txt)
 
 To repeat the third check, compile the linked source with `g++ -O3 -std=c++17 -pthread verify_k18_gmp.cpp -lgmpxx -lgmp -o verify_gmp`, then run `./verify_gmp 18 33 6 23`. This external program uses exit code 20 for a completed exclusion.
+
+## Further bounds for individual cutoffs
+
+The [first-crossing paper](harmonic-crossing/saturation-range.md) proves that one extra term is necessary at every cutoff from four through $2^{10^{1000}-3}$. Its [exact checker](harmonic-crossing/check_saturation_range.py) uses integer arithmetic and continued fractions. The question whether the extra number of terms tends to infinity remains open. Other notes give [a square-root exceptional-set estimate](exceptional-starts.md), [an upper bound with a denominator ceiling](capped-excess.md), and [a single-cutoff certificate at 10,000](single-cutoff.md). Written arguments and machine-checkable parts are identified in each note.
+
+[Download the paper (PDF)](harmonic-crossing/saturation-range.pdf)

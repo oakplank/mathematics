@@ -19,3 +19,14 @@ A preprint gives logarithmic excess length for almost every cutoff and a chain o
 The note contains the written proof, credits, and a Lean check of the new multiplicity bound. The question of whether the set contains a positive integer remains open.
 
 A second note answers Durfee’s question about multiple zeros away from −2. One two-term factorial word has exactly two double zeros for each prime congruent to 1 or 4 modulo 5. [One-page proof](erdos/404/multiple-zeros.pdf) · [Lean certificate](erdos/404/QuarticWord.lean)
+
+## Factorial divisibility and additive number theory
+
+| Problem | Result and proof |
+|---|---|
+| [Erdős #400 · Factorial excess](erdos/400-factorial-excess/README.md) | The best uniform two-factor constant, with a complete Lean proof. A separate preprint raises the density-one lower coefficient to 1.337. [Sharp-constant paper (PDF)](erdos/400-factorial-excess/uniform-constant.pdf) · [Density paper (PDF)](erdos/400-factorial-excess/density-entropy.pdf) |
+| [Erdős #396 · Central binomial divisibility](erdos/396-central-binomial-divisibility/README.md) | A strict ordinary upper-density gap for longer consecutive products. |
+| [Erdős #401 · Factorials with allowed primes](erdos/401-factorials-with-allowed-primes/README.md) | The exact lower limit for the all-sufficiently-large-inputs variant. |
+| [Erdős #404 · Factorial cancellation](erdos/404/odd-prime-positive-measure.md) | Positive measure at every odd prime for Durfee's cancellation set. |
+| [Erdős #741 · Partitions of additive bases](erdos/741-partitions-of-additive-bases/README.md) | Sharp input and representation thresholds for positive lower-density splitting. |
+| [Powers of two or three](additive-number-theory/sums-of-powers-of-two-or-three/README.md) | The typical minimum number of summands. |
