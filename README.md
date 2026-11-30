@@ -10,7 +10,7 @@ For 43 distinct unit fractions summing to one, the largest possible smallest den
 
 How many distinct fractions of the form $1/d$ does it take to add to 1? With every denominator at least 20, the minimum is 37. Raising the cutoff to 21 or 22 gives exact minima of 39 and 41, respectively. [Proofs, fraction lists, code and run outputs](erdos/295/README.md)
 
-A preprint gives logarithmic excess length for almost every cutoff and a chain of denominators in every shortest sum, each exceeding the square of its predecessor. The full written proof awaits independent review. [Preprint](erdos/295/typical-excess.pdf) · [Bounds on intervals of cutoffs](erdos/295/local-estimates.pdf)
+A preprint gives logarithmic excess length for almost every cutoff and a chain of denominators in every shortest sum, each exceeding the square of its predecessor. One external AI referee checked the main argument and identified a numerical citation to correct. The revised paper awaits human specialist review. [Preprint](erdos/295/typical-excess.pdf) · [Bounds on intervals of cutoffs](erdos/295/local-estimates.pdf)
 
 ## Erdős problem 404
 

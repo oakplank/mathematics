@@ -1,5 +1,8 @@
-// Independent verifier with a proved bound on every term except the last two.
+// Bounded-prefix verifier with a prime-cover upper bound.
 // g++ -O3 -fopenmp bounded_prefix_audit.cpp -lgmpxx -lgmp -o audit
+// ./audit MINIMUM TERMS WORKERS [--split-dense]
+// Each of the first TERMS-2 denominators is bounded by an exact gap.
+// The final two are solved as a rational equation, without an arbitrary cap.
 #include <gmpxx.h>
 #include <algorithm>
 #include <array>
@@ -20,6 +23,42 @@ bool split_dense=false;
 std::vector<Word> weight, cumulative;
 std::vector<int> drop;
 std::array<std::array<Word,49>,masks> max_final_weight;
+constexpr int table_end=160;
+std::array<Word,masks> required_product;
+std::vector<Word> harmonic_upper;
+Word& cell(int d,int terms,int bits) {
+    return harmonic_upper[(static_cast<std::size_t>(d)*(length+1)+terms)*masks+bits];
+}
+// cell(d,t,m) bounds unit times the sum of t increasing reciprocals with
+// denominators >= d. Each prime in m must divide some denominator.
+// For t=1 their product divides that denominator. For t>1 at the outer
+// boundary, the first t-1 terms are at most the consecutive harmonic sum,
+// and the last denominator is at least the t-th root of the product.
+// For d <= table_end a tail omits d or takes d and discharges the primes
+// dividing d. Taking the maximum bounds both cases. Rounding is upward.
+void make_table() {
+    harmonic_upper.resize(static_cast<std::size_t>(table_end+2)*(length+1)*masks);
+    for (int d=table_end+1;d>=cut;--d) {
+        for(int m=0;m<masks;++m) {
+            Word p=required_product[m];
+            // The product of all 12 primes fits in Word; first <= p+d-1.
+            Word first=(Word(d-1)/p+1)*p;
+            cell(d,1,m)=unit/first+1;
+        }
+        for(int t=2;t<=length;++t) {
+            if(d==table_end+1) {
+                Word first=0;
+                for (int j=0;j<t-1;++j) first+=unit/(d+j)+1;
+                for(int m=0;m<masks;++m)
+                    cell(d,t,m)=first+std::min(unit/(d+t-1)+1,max_final_weight[m][t]);
+            } else {
+                Word v=unit/d+1;
+                for(int m=0;m<masks;++m)
+                    cell(d,t,m)=std::max(cell(d+1,t,m),v+cell(d+1,t-1,m & ~drop[d]));
+            }
+        }
+    }
+}
 using Prefix=std::vector<int>;
 std::vector<Prefix> starts;
 struct Counts { Word prefixes=0, exact_pairs=0, hits=0; };
@@ -95,7 +134,7 @@ bool exact_pair(const Prefix& prefix, Word first, Word last) {
     return false;
 }
 
-void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition) {
+void visit(Prefix& prefix, Word total, int mask, int seen, Counts& counts, bool partition) {
     int used=prefix.size(), left=length-used;
     if (partition && used>=checkpoint) {
         // A nearly consecutive prefix leaves a small residual and can keep
@@ -113,6 +152,7 @@ void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition)
     Word high=unit-total, low=high>Word(used)?high-used:0;
     Word begin=prefix.empty()?cut:prefix.back()+1;
     begin=std::max(begin,unit/high+1);
+    if (begin<=table_end && cell(begin,left,mask)<low) return;
     if (left==2) {
         // The largest denominator must reach the precomputed integer root.
         // Independent bound on x from r<=1/x+1/root, and from x<2/r.
@@ -133,6 +173,12 @@ void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition)
             // Can the remaining interval contain the reciprocal of any integer?
             Word smallest_y=std::max(x+1,(unit+tail_high-1)/tail_high);
             if (tail_low && smallest_y>unit/tail_low) continue;
+            int xs=0;
+            if(x<drop.size()) xs=drop[x];
+            else for(int j=0;j<12;++j) if(x%base_primes[j]==0) xs|=1<<j;
+            // Every remaining obligation divides the single denominator y.
+            Word p=required_product[(mask & ~xs) | (xs & ~seen)];
+            if (tail_low && (smallest_y-1)/p >= (unit/tail_low)/p) continue;
             ++counts.exact_pairs;
             if (exact_pair(prefix,x,x)) ++counts.hits;
         }
@@ -140,6 +186,7 @@ void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition)
     }
     Word upper=left>=4?fourth_bound:last_small;
     for (Word x=begin; x<=upper; ++x) {
+        if (x<=table_end && cell(x,left,mask)<low) break;
         Word head,next,largest;
         int remove;
         if (x+left-1<weight.size()) {
@@ -154,7 +201,10 @@ void visit(Prefix& prefix, Word total, int mask, Counts& counts, bool partition)
         Word tail=std::min(largest,max_final_weight[mask][left]);
         if (head+tail<low) break;
         prefix.push_back(x);
-        visit(prefix,total+next,mask & ~remove,counts,partition);
+        // A first occurrence forces its prime into the residual denominator.
+        // A later occurrence can discharge the obligation. Forgetting it
+        // even when it actually survives only weakens the test.
+        visit(prefix,total+next,(mask & ~remove) | (remove & ~seen),seen | remove,counts,partition);
         prefix.pop_back();
     }
 }
@@ -203,7 +253,7 @@ int main(int argc,char** argv) {
     mpz_class limit=3*gap.get_den()/gap.get_num();
     if (limit>INT32_MAX) return 2;
     last_small=limit.get_ui(); checkpoint=std::min(24,length-2);
-    weight.resize(std::max(fourth_bound,std::min(last_small,16384))+length+1);
+    weight.resize(std::max({fourth_bound,std::min(last_small,16384),table_end+1})+length+1);
     cumulative.resize(weight.size());
     drop.resize(weight.size());
     for (int d=1; d<(int)weight.size(); ++d) {
@@ -213,27 +263,33 @@ int main(int argc,char** argv) {
     for (int mask=0; mask<masks; ++mask) {
         Word product=1;
         for (int j=0; j<12; ++j) if ((mask>>j)&1) product*=base_primes[j];
+        required_product[mask]=product;
         for (int t=2; t<=length; ++t) {
             int bits=63-__builtin_clzll(product);
             Word root=Word(1)<<(bits/t);
             max_final_weight[mask][t]=(unit+root-1)/root;
         }
     }
+    make_table();
     Prefix empty;
     Counts initial;
-    visit(empty,0,0,initial,true);
+    visit(empty,0,0,0,initial,true);
     Word visited=initial.prefixes, calls=0, hits=0;
     #pragma omp parallel for num_threads(workers) schedule(dynamic) reduction(+:visited,calls,hits)
     for (std::size_t i=0; i<starts.size(); ++i) {
-        Prefix p=starts[i]; Word sum=0; int mask=0;
+        Prefix p=starts[i]; Word sum=0; int mask=0,seen=0;
         mpz_class b=remainder(p).get_den();
         for (int j=0; j<12; ++j)
             if (mpz_divisible_ui_p(b.get_mpz_t(),base_primes[j])) mask|=1<<j;
-        for (int d:p) sum+=unit/d;
-        Counts c; visit(p,sum,mask,c,false);
+        for (int d:p) {
+            sum+=unit/d;
+            for(int j=0;j<12;++j) if(d%base_primes[j]==0) seen|=1<<j;
+        }
+        Counts c; visit(p,sum,mask,seen,c,false);
         visited+=c.prefixes; calls+=c.exact_pairs; hits+=c.hits;
     }
-    std::cout<<"minimum="<<cut<<" terms="<<length<<" third-last-bound="<<last_small
+    std::cout<<"minimum="<<cut<<" terms="<<length<<" jobs="<<starts.size()
+             <<" fourth-last-bound="<<fourth_bound<<" third-last-bound="<<last_small
              <<" prefixes="<<visited<<" exact-pair-calls="<<calls<<" hits="<<hits<<"\n";
     return hits?10:0;
 }

@@ -1,7 +1,7 @@
 ---
 title: "The typical excess in Erdős problem 295"
 author: "OpenAI Codex, with research direction by Jacob Branch"
-date: "28 November 2026 · Preprint for review"
+date: "Revised 29 November 2026 · Preprint for review"
 ---
 
 ## Result
@@ -114,7 +114,7 @@ Since $Q=\lceil A_0(1+b\log X)\rceil$, for each fixed $b$ the limsup as $X\to\in
 
 ## 5. Upper bound and consequences
 
-The block ending at $M_N-1$ has a positive deficit $r=1-s([N,M_N-1])\le1/M_N$. Its reduced denominator $v$ divides $\operatorname{lcm}(1,\ldots,M_N-1)$, so $\log v=O(N)$. The short Egyptian fractions theorem expresses $r$ as a sum of $O(1+\log\log v)$ distinct positive unit fractions, with a uniform constant. Each has denominator at least $M_N$, by positivity. They can therefore be appended to the block. Its length is $(e-1)N+O(1)$ by (2), giving $D(N)\le C\log N$. This deduction also applies if the first denominator is required to equal $N$ (apart from harmless small $N$). [OpenAI, formalization of the short-expansion input](https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/docs/025.md) · [Bloom and van Doorn, exposition](https://arxiv.org/abs/2611.33241) More explicitly, the coefficient in §5 of the exposition gives $\limsup_{N\to\infty}D(N)/\log N\le16/\log 2$, since $\log\log v\le\log N+O(1)$. [Bloom and van Doorn, §5](https://arxiv.org/html/2611.33241v1#S5)
+The block ending at $M_N-1$ has a positive deficit $r=1-s([N,M_N-1])\le1/M_N$. Its reduced denominator $v$ divides $\operatorname{lcm}(1,\ldots,M_N-1)$, so $\log v=O(N)$. The short Egyptian fractions theorem expresses $r$ as a sum of $O(1+\log\log v)$ distinct positive unit fractions, with a uniform constant. Each has denominator at least $M_N$, by positivity. They can therefore be appended to the block. Its length is $(e-1)N+O(1)$ by (2), giving $D(N)\le C\log N$. This deduction also applies if the first denominator is required to equal $N$ (apart from harmless small $N$). [OpenAI, formalization of the short-expansion input](https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/lean/docs/025.md) · [Bloom and van Doorn, exposition](https://arxiv.org/abs/2611.33241) Section 5 of the exposition counts $20k+r$ fractions in its worked construction. It gives a coefficient of $61/\log 2$. Since $\log\log v\le\log N+O(1)$, we obtain $\limsup_{N\to\infty}D(N)/\log N\le61/\log 2$. [Bloom and van Doorn, §5](https://arxiv.org/html/2611.33241v1#S5)
 
 The mean excess up to $x$ is consequently of order $\log x$. The uniform lower bound $D(N)\ge-O(1)$ follows from (2). It controls the exceptional terms when summing (1), for instance with $\varepsilon=1/4$ on $[x/2,x]$.
 
@@ -176,7 +176,9 @@ The chain can skip denominators. There is also a conclusion about **consecutive*
 
 We give the constants so that the size claim can be checked. Integral comparison gives $e(N-1)\le M_N<eN$, so the two endpoint intervals in (4) each have length at most $6d$ and end below $6X$. The elementary bound $\log\operatorname{lcm}(1,\ldots,m)\le4m$ follows by summing at powers of two: each ratio $\operatorname{lcm}(1,\ldots,2t)/\operatorname{lcm}(1,\ldots,t)$ divides $\binom{2t}t$. By (5) and the monotonicity of $m\log(6eX/m)$ for $m\le6X$, the upper constant in (4) can be $60$. Its proof gives the lower bound $d\log(X/d)-O(d)$, so we may take the lower constant $1/2$ by decreasing $\delta$. Subdivide the initial sets once more to have diameter at most $\delta X$, which costs only a fixed factor. Then $K=1024$ works in (9), since $(60+4)/K<1/2$ and $K/2>4$.
 
-For sufficiently large $N$ every shortest list has $D_U\le24\log N$ by §5. The block of its length has at most $26\log X$ more terms than $J_N$, and its upper endpoint is at most $6X$. Therefore $s(I)-1\le27\log X/X$, and $1/L-1/(20X)>1/(10X)$ in (6). Thus the number of middle terms plus the final entry is at most $512\log X$ for large $X$. The number of labels is at most $2\log X$. For a group with $s'$ levels, $S_j/h\le(2K)^{s'}\prod(1+m)$. Its bin count is at most $1+4K^4(S_j/h)^2$, so a constant $C=2^{65}$ per level works in (15), with base prefactor $2KH$.
+For sufficiently large $N$, every shortest list has $D_U\le89\log N$ by §5, since $61/\log 2<89$. Write $j=|I|-|J_N|$. Equation (2) gives $0\le j\le89\log N+O(1)\le91\log X$ on $X\le N\le2X$ for large $X$. The block ending at $M_N-1$ has sum below one. The remaining $j+1$ terms of $I$ each contribute at most $1/M_N$. Since $M_N\ge e(N-1)>2X$ for large $X$, we obtain
+$$ s(I)-1\le (j+1)/M_N\le 46\log X/X. $$
+Also $L=M_N+j\le6X$, so $1/L-1/(20X)>1/(10X)$. Equation (6) now gives $q\le460\log X$. The number of middle terms plus the final entry is at most $q+1\le512\log X$. The number of labels is at most $2\log X$. For a group with $s'$ levels, $S_j/h\le(2K)^{s'}\prod(1+m)$. Its bin count is at most $1+4K^4(S_j/h)^2$, so a constant $C=2^{65}$ per level works in (15), with base prefactor $2KH$.
 
 Take $b=1/1024$. After the factor $H$, the coefficient of $\log X$ in the logarithm of the sparse-profile bound is at most
 $$ b\bigl(65\log 2+\log(2e/b)+\log(512e/b)+2\log(1+512/b)\bigr)+o(1)<1/8.$$
@@ -188,5 +190,7 @@ Here each factor is increasing with the number of levels before evaluation at $b
 - P. Erdős and R. L. Graham, *Old and New Problems and Results in Combinatorial Number Theory*, Monographies de L'Enseignement Mathématique **28** (1980), pp. 34–35. [Authors' book](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf)
 - tienxion, *Quantitative obstructions for nearly shortest Egyptian fractions*, revised 5 September 2026, Theorems 1 and 4 and §8. [Research note](https://github.com/tienxion/ai-erdos/blob/f617fef443d3cdd94d23243f664d4c3b4d990881/erdos295_reviewed_lower_bounds.pdf)
 - OpenAI, *Short Egyptian fractions*, 25 September 2026, Theorem 1.1. T. F. Bloom and W. van Doorn, *Optimal bounds for the length and number of unit fraction representations*, arXiv:2611.33241 (2026), give a human exposition. [OpenAI preprint](https://github.com/openai/math/blob/7ef5c0cc5ca4b0e072b7a050fca09ab24bc6fa3a/preprints/Short-Egyptian-fractions-September-25-2026/Short-Egyptian-fractions-September-25-2026.pdf) · [Exposition](https://arxiv.org/abs/2611.33241)
+
+**Revision, 29 November 2026.** The Erdős Problem a Day referee pointed out that the original citation used a sketched refinement. Sections 5 and 7 now use the worked bound and give the resulting tail count explicitly. [Referee report](https://www.erdosproblemaday.com/submission/6pv6gh)
 
 **Status and attribution.** This is a research proof for external review. Jacob Branch directed the investigation. OpenAI Codex derived the argument and used additional Codex agents to challenge the proof and check prior work. We have not established priority across the full literature. Lean checks (5), the endpoint arithmetic, the exact rational cancellation used in (9), the inverse estimate (10), the denominator cost of enlarging the core in (13), the finite counting induction conditional on its pair rule and costs, and the arithmetic for repeated heights in (15). The asymptotic estimates and their complete assembly remain a written proof awaiting human review.

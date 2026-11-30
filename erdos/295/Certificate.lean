@@ -89,6 +89,21 @@ theorem cutoff22_eleven_large_sum :
     ((List.range' 22 29 ++ List.range' 71 11).map (fun d : Nat => (1 : Rat) / d)).sum < 1 := by
   decide +kernel
 
+private def coreWith (tail : List Nat) : Rat :=
+  ((List.range' 22 34 ++ tail).map (fun d : Nat => (1 : Rat) / d)).sum
+
+/-- Rational comparisons in the short proof of the least positive deficit
+after 37 denominators. The written argument enumerates the possible triples. -/
+theorem cutoff22_gap_comparisons :
+    let best := coreWith [57, 58, 59]
+    1 - best = 273357930928650193 / 22589072645168372263200 ∧
+    ((List.range' 22 33 ++ [56, 57, 58, 59]).map (fun d : Nat => (1 : Rat) / d)).sum < best ∧
+    coreWith [56, 59, 60] < best ∧
+    1 < coreWith [56, 57, 61] ∧ coreWith [56, 57, 62] < best ∧
+    1 < coreWith [56, 58, 60] ∧ coreWith [56, 58, 61] < best ∧
+    247906 ≤ 3 / (1 - best) ∧ 3 / (1 - best) < 247907 := by
+  decide +kernel
+
 /-- Lowering the smaller denominator and preserving the product
 can only increase the sum of the reciprocals. -/
 theorem move_product {u a b : Rat} (hu : 0 < u) (ha : u ≤ a) (hb : a ≤ b) :
@@ -111,6 +126,7 @@ theorem split_largest {d : Rat} (hd : 0 < d) :
 #print axioms transfer20to22
 #print axioms cutoff22_transfer
 #print axioms cutoff22_direct
+#print axioms cutoff22_gap_comparisons
 #print axioms cutoff22_eleven_large_sum
 #print axioms move_product
 #print axioms split_largest

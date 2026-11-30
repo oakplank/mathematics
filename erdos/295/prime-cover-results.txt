@@ -1,0 +1,100 @@
+Prime-cover verification, 2026-11-29 (Pacific time).
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+sha256 2a5b66d7a6a8988b2690b389b0527d975483230d7b014b9ead743c0cd73b6ecb  prime_cover_search.cpp
+sha256 091be37d4438bebd4232f6f66277f1711c78d0f7b77d0a40c59cc3ebc87c66ec  check_prime_cover.py
+sha256 8697d86124fa9c2c7edcacc57656e5f78cf176069c6c48739be4fd24ec31202a  erdos295-prime-cover-release
+
+minimum=3 length=5 boundary=7 above=0 shard=0/1 hits=0 small_nodes=1 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.000170264
+minimum=3 length=5 boundary=7 above=1 shard=0/1 hits=1 small_nodes=17 tail_nodes=3 exact_tests=1 exact_pairs=0 seconds=0.000171643
+minimum=3 length=5 boundary=7 above=2 shard=0/1 hits=0 small_nodes=11 tail_nodes=1 exact_tests=0 exact_pairs=0 seconds=0.000181576
+3 completed jobs; hits=1, small_nodes=29, tail_nodes=4, exact_tests=1, exact_pairs=0
+
+minimum=4 length=8 boundary=13 above=0 shard=0/1 hits=0 small_nodes=19 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.000509012
+minimum=4 length=8 boundary=13 above=1 shard=0/1 hits=0 small_nodes=207 tail_nodes=22 exact_tests=0 exact_pairs=0 seconds=0.000484681
+minimum=4 length=8 boundary=13 above=2 shard=0/1 hits=55 small_nodes=311 tail_nodes=46 exact_tests=55 exact_pairs=0 seconds=0.000456783
+minimum=4 length=8 boundary=13 above=3 shard=0/1 hits=22 small_nodes=151 tail_nodes=87 exact_tests=22 exact_pairs=0 seconds=0.000419086
+minimum=4 length=8 boundary=13 above=4 shard=0/1 hits=0 small_nodes=33 tail_nodes=9 exact_tests=0 exact_pairs=0 seconds=0.000384527
+5 completed jobs; hits=77, small_nodes=721, tail_nodes=164, exact_tests=77, exact_pairs=0
+
+minimum=6 length=11 boundary=20 above=0 shard=0/1 hits=0 small_nodes=221 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.000968548
+minimum=6 length=11 boundary=20 above=1 shard=0/1 hits=1 small_nodes=823 tail_nodes=100 exact_tests=1 exact_pairs=0 seconds=0.000949212
+minimum=6 length=11 boundary=20 above=2 shard=0/1 hits=3 small_nodes=789 tail_nodes=93 exact_tests=3 exact_pairs=0 seconds=0.00097291
+minimum=6 length=11 boundary=20 above=3 shard=0/1 hits=0 small_nodes=225 tail_nodes=62 exact_tests=0 exact_pairs=0 seconds=0.000986757
+4 completed jobs; hits=4, small_nodes=2058, tail_nodes=255, exact_tests=4, exact_pairs=0
+
+minimum=22 length=40 boundary=64 above=0 shard=0/1 hits=0 small_nodes=2187 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.00406269
+minimum=22 length=40 boundary=64 above=1 shard=0/1 hits=0 small_nodes=37921 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.00574636
+minimum=22 length=40 boundary=64 above=2 shard=0/1 hits=0 small_nodes=2040631 tail_nodes=185354 exact_tests=3 exact_pairs=0 seconds=0.0384754
+minimum=22 length=40 boundary=64 above=3 shard=0/4 hits=0 small_nodes=1303073 tail_nodes=4344060 exact_tests=60 exact_pairs=9 seconds=0.240554
+minimum=22 length=40 boundary=64 above=3 shard=1/4 hits=0 small_nodes=1421935 tail_nodes=5259029 exact_tests=2562 exact_pairs=354 seconds=1.81604
+minimum=22 length=40 boundary=64 above=3 shard=2/4 hits=0 small_nodes=1152143 tail_nodes=3726066 exact_tests=72 exact_pairs=7 seconds=0.222722
+minimum=22 length=40 boundary=64 above=3 shard=3/4 hits=0 small_nodes=1294501 tail_nodes=4248699 exact_tests=41 exact_pairs=5 seconds=0.295856
+minimum=22 length=40 boundary=64 above=4 shard=0/4 hits=0 small_nodes=1836357 tail_nodes=63309442 exact_tests=265 exact_pairs=26 seconds=2.21889
+minimum=22 length=40 boundary=64 above=4 shard=1/4 hits=0 small_nodes=2118809 tail_nodes=74296888 exact_tests=285 exact_pairs=58 seconds=2.75521
+minimum=22 length=40 boundary=64 above=4 shard=2/4 hits=0 small_nodes=1941205 tail_nodes=69508391 exact_tests=315 exact_pairs=45 seconds=2.81966
+minimum=22 length=40 boundary=64 above=4 shard=3/4 hits=0 small_nodes=2112459 tail_nodes=76074627 exact_tests=330 exact_pairs=41 seconds=2.7436
+minimum=22 length=40 boundary=64 above=5 shard=0/4 hits=0 small_nodes=2240983 tail_nodes=371909949 exact_tests=523 exact_pairs=69 seconds=16.5725
+minimum=22 length=40 boundary=64 above=5 shard=1/4 hits=0 small_nodes=2114639 tail_nodes=285909278 exact_tests=291 exact_pairs=36 seconds=10.7957
+minimum=22 length=40 boundary=64 above=5 shard=2/4 hits=0 small_nodes=2239833 tail_nodes=349498640 exact_tests=425 exact_pairs=59 seconds=15.8075
+minimum=22 length=40 boundary=64 above=5 shard=3/4 hits=0 small_nodes=2160271 tail_nodes=294415446 exact_tests=286 exact_pairs=51 seconds=10.5339
+minimum=22 length=40 boundary=64 above=6 shard=0/4 hits=0 small_nodes=1554435 tail_nodes=416449263 exact_tests=61 exact_pairs=5 seconds=15.205
+minimum=22 length=40 boundary=64 above=6 shard=1/4 hits=0 small_nodes=1780311 tail_nodes=553244931 exact_tests=104 exact_pairs=11 seconds=22.2557
+minimum=22 length=40 boundary=64 above=6 shard=2/4 hits=0 small_nodes=1530389 tail_nodes=442509397 exact_tests=60 exact_pairs=7 seconds=19.9564
+minimum=22 length=40 boundary=64 above=6 shard=3/4 hits=0 small_nodes=1816241 tail_nodes=591710413 exact_tests=122 exact_pairs=19 seconds=24.4482
+minimum=22 length=40 boundary=64 above=7 shard=0/4 hits=0 small_nodes=945553 tail_nodes=277278953 exact_tests=4 exact_pairs=0 seconds=15.1214
+minimum=22 length=40 boundary=64 above=7 shard=1/4 hits=0 small_nodes=807547 tail_nodes=231564036 exact_tests=0 exact_pairs=0 seconds=11.0566
+minimum=22 length=40 boundary=64 above=7 shard=2/4 hits=0 small_nodes=941913 tail_nodes=315048752 exact_tests=5 exact_pairs=3 seconds=16.5274
+minimum=22 length=40 boundary=64 above=7 shard=3/4 hits=0 small_nodes=815639 tail_nodes=251137846 exact_tests=0 exact_pairs=1 seconds=10.553
+minimum=22 length=40 boundary=64 above=8 shard=0/4 hits=0 small_nodes=354299 tail_nodes=64130898 exact_tests=0 exact_pairs=0 seconds=4.35673
+minimum=22 length=40 boundary=64 above=8 shard=1/4 hits=0 small_nodes=276325 tail_nodes=30969395 exact_tests=0 exact_pairs=0 seconds=1.49855
+minimum=22 length=40 boundary=64 above=8 shard=2/4 hits=0 small_nodes=346107 tail_nodes=59273691 exact_tests=0 exact_pairs=0 seconds=2.77911
+minimum=22 length=40 boundary=64 above=8 shard=3/4 hits=0 small_nodes=286497 tail_nodes=35863780 exact_tests=0 exact_pairs=0 seconds=2.63574
+minimum=22 length=40 boundary=64 above=9 shard=0/4 hits=0 small_nodes=83091 tail_nodes=2577676 exact_tests=0 exact_pairs=0 seconds=0.386833
+minimum=22 length=40 boundary=64 above=9 shard=1/4 hits=0 small_nodes=81951 tail_nodes=2804364 exact_tests=0 exact_pairs=0 seconds=0.23509
+minimum=22 length=40 boundary=64 above=9 shard=2/4 hits=0 small_nodes=85317 tail_nodes=2249992 exact_tests=0 exact_pairs=0 seconds=0.265865
+minimum=22 length=40 boundary=64 above=9 shard=3/4 hits=0 small_nodes=75481 tail_nodes=2270305 exact_tests=0 exact_pairs=0 seconds=0.277658
+minimum=22 length=40 boundary=64 above=10 shard=0/1 hits=0 small_nodes=49655 tail_nodes=186712 exact_tests=0 exact_pairs=0 seconds=0.0577695
+minimum=22 length=40 boundary=64 above=11 shard=0/1 hits=0 small_nodes=6557 tail_nodes=1246 exact_tests=0 exact_pairs=0 seconds=0.0338532
+minimum=22 length=40 boundary=64 above=12 shard=0/1 hits=0 small_nodes=565 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.0360807
+34 completed jobs; hits=0, small_nodes=35854820, tail_nodes=4881957519, exact_tests=5814, exact_pairs=806
+
+minimum=22 length=40 boundary=70 above=0 shard=0/1 hits=0 small_nodes=118612051 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=1.57141
+minimum=22 length=40 boundary=70 above=1 shard=0/1 hits=0 small_nodes=52210131 tail_nodes=1 exact_tests=0 exact_pairs=0 seconds=0.733616
+minimum=22 length=40 boundary=70 above=2 shard=0/1 hits=0 small_nodes=304683837 tail_nodes=47932696 exact_tests=173 exact_pairs=25 seconds=4.2635
+minimum=22 length=40 boundary=70 above=3 shard=0/4 hits=0 small_nodes=56160443 tail_nodes=149671736 exact_tests=341 exact_pairs=55 seconds=6.34843
+minimum=22 length=40 boundary=70 above=3 shard=1/4 hits=0 small_nodes=53072785 tail_nodes=143860421 exact_tests=402 exact_pairs=51 seconds=5.78656
+minimum=22 length=40 boundary=70 above=3 shard=2/4 hits=0 small_nodes=56907777 tail_nodes=153128797 exact_tests=2900 exact_pairs=393 seconds=7.71674
+minimum=22 length=40 boundary=70 above=3 shard=3/4 hits=0 small_nodes=49728689 tail_nodes=131401902 exact_tests=289 exact_pairs=43 seconds=5.86077
+minimum=22 length=40 boundary=70 above=4 shard=0/4 hits=0 small_nodes=26917731 tail_nodes=453543727 exact_tests=336 exact_pairs=46 seconds=20.4967
+minimum=22 length=40 boundary=70 above=4 shard=1/4 hits=0 small_nodes=26468673 tail_nodes=441039043 exact_tests=327 exact_pairs=46 seconds=21.596
+minimum=22 length=40 boundary=70 above=4 shard=2/4 hits=0 small_nodes=26883351 tail_nodes=443528954 exact_tests=335 exact_pairs=52 seconds=18.6049
+minimum=22 length=40 boundary=70 above=4 shard=3/4 hits=0 small_nodes=26343711 tail_nodes=448026024 exact_tests=360 exact_pairs=52 seconds=12.9576
+minimum=22 length=40 boundary=70 above=5 shard=0/4 hits=0 small_nodes=8726579 tail_nodes=420133521 exact_tests=47 exact_pairs=10 seconds=10.9882
+minimum=22 length=40 boundary=70 above=5 shard=1/4 hits=0 small_nodes=8816037 tail_nodes=414597717 exact_tests=33 exact_pairs=6 seconds=10.6737
+minimum=22 length=40 boundary=70 above=5 shard=2/4 hits=0 small_nodes=9101021 tail_nodes=469199863 exact_tests=111 exact_pairs=18 seconds=11.1754
+minimum=22 length=40 boundary=70 above=5 shard=3/4 hits=0 small_nodes=8852375 tail_nodes=414330098 exact_tests=46 exact_pairs=8 seconds=9.37836
+minimum=22 length=40 boundary=70 above=6 shard=0/4 hits=0 small_nodes=1679841 tail_nodes=114434160 exact_tests=1 exact_pairs=1 seconds=2.64928
+minimum=22 length=40 boundary=70 above=6 shard=1/4 hits=0 small_nodes=1922779 tail_nodes=141437676 exact_tests=1 exact_pairs=0 seconds=3.19541
+minimum=22 length=40 boundary=70 above=6 shard=2/4 hits=0 small_nodes=1849975 tail_nodes=121537032 exact_tests=0 exact_pairs=0 seconds=2.4956
+minimum=22 length=40 boundary=70 above=6 shard=3/4 hits=0 small_nodes=1893681 tail_nodes=137288167 exact_tests=0 exact_pairs=0 seconds=2.7173
+minimum=22 length=40 boundary=70 above=7 shard=0/4 hits=0 small_nodes=226911 tail_nodes=10670995 exact_tests=0 exact_pairs=0 seconds=0.25339
+minimum=22 length=40 boundary=70 above=7 shard=1/4 hits=0 small_nodes=242117 tail_nodes=10078039 exact_tests=0 exact_pairs=0 seconds=0.210772
+minimum=22 length=40 boundary=70 above=7 shard=2/4 hits=0 small_nodes=264683 tail_nodes=13272130 exact_tests=0 exact_pairs=0 seconds=0.30157
+minimum=22 length=40 boundary=70 above=7 shard=3/4 hits=0 small_nodes=219013 tail_nodes=7801874 exact_tests=0 exact_pairs=0 seconds=0.181953
+minimum=22 length=40 boundary=70 above=8 shard=0/4 hits=0 small_nodes=26461 tail_nodes=154823 exact_tests=0 exact_pairs=0 seconds=0.0199605
+minimum=22 length=40 boundary=70 above=8 shard=1/4 hits=0 small_nodes=28889 tail_nodes=271579 exact_tests=0 exact_pairs=0 seconds=0.0222157
+minimum=22 length=40 boundary=70 above=8 shard=2/4 hits=0 small_nodes=26151 tail_nodes=148718 exact_tests=0 exact_pairs=0 seconds=0.0227815
+minimum=22 length=40 boundary=70 above=8 shard=3/4 hits=0 small_nodes=24441 tail_nodes=87132 exact_tests=0 exact_pairs=0 seconds=0.0254342
+minimum=22 length=40 boundary=70 above=9 shard=0/4 hits=0 small_nodes=5349 tail_nodes=255 exact_tests=0 exact_pairs=0 seconds=0.0202697
+minimum=22 length=40 boundary=70 above=9 shard=1/4 hits=0 small_nodes=5371 tail_nodes=314 exact_tests=0 exact_pairs=0 seconds=0.0214448
+minimum=22 length=40 boundary=70 above=9 shard=2/4 hits=0 small_nodes=5339 tail_nodes=245 exact_tests=0 exact_pairs=0 seconds=0.0214317
+minimum=22 length=40 boundary=70 above=9 shard=3/4 hits=0 small_nodes=5339 tail_nodes=223 exact_tests=0 exact_pairs=0 seconds=0.0188649
+minimum=22 length=40 boundary=70 above=10 shard=0/1 hits=0 small_nodes=753 tail_nodes=0 exact_tests=0 exact_pairs=0 seconds=0.0190939
+32 completed jobs; hits=0, small_nodes=841912284, tail_nodes=4687577862, exact_tests=5702, exact_pairs=806
+
+For the three small cases independent Python Fraction counts matched each tail size.
+Feasible tail sizes at (22,40): 0 through 12 at 64, 0 through 10 at 70.
+The large-pair solver returned exactly 1 completion for the 39-term prefix of each
+41-term witness (direct22 and transferred22) in Certificate.lean.
+A separate optional positive search at (20,37,64,3) did not return within its 80-second
+test window. It supplied no counts and is not used in any conclusion.
