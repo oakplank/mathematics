@@ -2,6 +2,10 @@
 
 Research notes by Jacob Branch ([@oakplank](https://github.com/oakplank)).
 
+## Erdős problem 217
+
+In a hypothetical ten-point planar crescent the six pairs at the three least frequent distances must form one of two graphs. A sharp pentagon obstruction rules out one way of realizing the six most frequent distances. [Papers, diagram and exact checks](erdos/217/README.md)
+
 ## Erdős problem 284
 
 For 43 distinct unit fractions summing to one, the largest possible smallest denominator is 23. For 45 terms it is 24. [Lists, exclusions and inverse bounds](erdos/284/README.md)
@@ -11,6 +15,12 @@ For 43 distinct unit fractions summing to one, the largest possible smallest den
 How many distinct fractions of the form $1/d$ does it take to add to 1? With every denominator at least 20, the minimum is 37. Raising the cutoff to 21 or 22 gives exact minima of 39 and 41, respectively. [Proofs, fraction lists, code and run outputs](erdos/295/README.md)
 
 A preprint gives logarithmic excess length for almost every cutoff and a chain of denominators in every shortest sum, each exceeding the square of its predecessor. One external AI referee checked the main argument and identified a numerical citation to correct. The revised paper awaits human specialist review. [Preprint](erdos/295/typical-excess.pdf) · [Bounds on intervals of cutoffs](erdos/295/local-estimates.pdf)
+
+Raising the denominator cutoff by one gives limiting frequencies of about 28.17% for a one-term increase and 71.83% for a two-term increase. Three consecutive one-term increases have density zero. [Successive cutoffs (PDF)](erdos/295/successive-cutoffs/step-frequencies.pdf)
+
+## Xie–Xu Conjecture 4.4
+
+Two exact enumerations establish all three coefficient inequalities for additive 2-matroids of rank at most five. [Paper and verifiers](combinatorics/xie-xu-rank-five/README.md)
 
 ## Erdős problem 404
 
@@ -24,7 +34,7 @@ A second note answers Durfee’s question about multiple zeros away from −2. O
 
 | Problem | Result and proof |
 |---|---|
-| [Erdős #400 · Factorial excess](erdos/400-factorial-excess/README.md) | The best uniform two-factor constant, with a complete Lean proof. A separate preprint raises the density-one lower coefficient to 1.337. [Sharp-constant paper (PDF)](erdos/400-factorial-excess/uniform-constant.pdf) · [Density paper (PDF)](erdos/400-factorial-excess/density-entropy.pdf) |
+| [Erdős #400 · Factorial excess](erdos/400-factorial-excess/README.md) | The best uniform two-factor constant, with a complete Lean proof. A later paper raises the lower coefficient to 1.361 with a power saving in the exceptional count. [1.361 paper (PDF)](erdos/400-factorial-excess/logarithmic-exceptions/power-saving.pdf) [Sharp-constant paper (PDF)](erdos/400-factorial-excess/uniform-constant.pdf) · [Density paper (PDF)](erdos/400-factorial-excess/density-entropy.pdf) |
 | [Erdős #396 · Central binomial divisibility](erdos/396-central-binomial-divisibility/README.md) | A strict ordinary upper-density gap for longer consecutive products. |
 | [Erdős #401 · Factorials with allowed primes](erdos/401-factorials-with-allowed-primes/README.md) | The exact lower limit for the all-sufficiently-large-inputs variant. |
 | [Erdős #404 · Factorial cancellation](erdos/404/odd-prime-positive-measure.md) | Positive measure at every odd prime for Durfee's cancellation set. |
