@@ -1,5 +1,7 @@
 # A uniform finite exclusion for the first harmonic crossing
 
+Jacob Branch (@oakplank) · November 2026
+
 Let $h(N)$ be the first length for which the consecutive fractions starting at $1/N$ sum to at least one. Let $k(N)$ be the shortest length that gives one exactly, with distinct denominators at least $N$. Then
 
 $$k(N)\ge h(N)+1\qquad (4\le N\le 2^{10^{1000}-3}).$$
@@ -71,3 +73,7 @@ py -3 erdos/295/harmonic-crossing/check_saturation_range.py
 ```
 
 Beyond the verified range, the present proof has no theorem excluding an odd square multiple of a convergent denominator satisfying (2). Even a proof of this exclusion for every $N$ would settle only the case $k(N)=h(N)$.
+
+## Acknowledgments
+
+I used OpenAI Codex (GPT-6.2 Astra) to derive the argument, draft the paper, and write and run the certificate checker.
