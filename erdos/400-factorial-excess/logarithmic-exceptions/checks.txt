@@ -1,0 +1,3 @@
+﻿small checks, certified large-prime cases, negative controls, certified medium cases, full passing and failing splits (15677, 6989, 1377, 587, 16, 1235)
+long-valuation progression checks, certified medium cases, unsafe unscreened starts, genuinely high-valuation rejected rows (11040, 10447, 15, 1)
+fixed-target digit identities 824
