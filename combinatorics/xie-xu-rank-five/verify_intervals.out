@@ -1,0 +1,4 @@
+n=2 families=2 intervals=2 PASS
+n=4 families=8 intervals=8 PASS
+n=6 families=1024 intervals=893 PASS
+n=8 hypergraph_orbits=2136 families=34359738368 proof_intervals=54228561 singleton_intervals=44618542 FULL PASS
