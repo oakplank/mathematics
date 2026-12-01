@@ -44,3 +44,7 @@ A second note answers Durfee’s question about multiple zeros away from −2. O
 ## Hochman 4.10
 
 A dense set of positive scales gives dimension-one Cantor sums with zero length. The paper matches the example to Hochman's question. Lean checks the dense set of zero-length scales. [Paper and verification](fractal-geometry/hochman-4-10/README.md)
+
+## Banaji–Yu Conjecture 4.5
+
+A proposed proof gives positive length for arithmetic products when the Hausdorff dimensions of the input sets sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-5/README.md)
