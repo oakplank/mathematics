@@ -48,3 +48,7 @@ A dense set of positive scales gives dimension-one Cantor sums with zero length.
 ## Banaji–Yu Conjecture 4.5
 
 A proposed proof gives positive length for arithmetic products when the Hausdorff dimensions of the input sets sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-5/README.md)
+
+## Banaji–Yu Conjecture 4.6
+
+A proposed proof gives a density for products of independent positive self-similar random variables when their lower correlation dimensions sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-6/README.md)
