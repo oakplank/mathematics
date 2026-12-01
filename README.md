@@ -18,6 +18,8 @@ A preprint gives logarithmic excess length for almost every cutoff and a chain o
 
 Raising the denominator cutoff by one gives limiting frequencies of about 28.17% for a one-term increase and 71.83% for a two-term increase. Three consecutive one-term increases have density zero. [Successive cutoffs (PDF)](erdos/295/successive-cutoffs/step-frequencies.pdf)
 
+A further exchange argument forces the denominator $2n$ into every shortest list at the next cutoff for almost every one-term increase. [Compulsory denominators](erdos/295/compulsory-denominators/README.md)
+
 ## Xie–Xu Conjecture 4.4
 
 Two exact enumerations establish all three coefficient inequalities for additive 2-matroids of rank at most five. [Paper and verifiers](combinatorics/xie-xu-rank-five/README.md)
