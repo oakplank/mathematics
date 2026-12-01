@@ -40,3 +40,7 @@ A second note answers Durfee’s question about multiple zeros away from −2. O
 | [Erdős #404 · Factorial cancellation](erdos/404/odd-prime-positive-measure.md) | Positive measure at every odd prime for Durfee's cancellation set. |
 | [Erdős #741 · Partitions of additive bases](erdos/741-partitions-of-additive-bases/README.md) | Sharp input and representation thresholds for positive lower-density splitting. |
 | [Powers of two or three](additive-number-theory/sums-of-powers-of-two-or-three/README.md) | The typical minimum number of summands. |
+
+## Hochman 4.10
+
+A dense set of positive scales gives dimension-one Cantor sums with zero length. The paper matches the example to Hochman's question. Lean checks the dense set of zero-length scales. [Paper and verification](fractal-geometry/hochman-4-10/README.md)
