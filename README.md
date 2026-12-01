@@ -52,3 +52,7 @@ A proposed proof gives positive length for arithmetic products when the Hausdorf
 ## Banaji–Yu Conjecture 4.6
 
 A proposed proof gives a density for products of independent positive self-similar random variables when their lower correlation dimensions sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-6/README.md)
+
+## Binary and ternary digit sums
+
+A proposed proof gives the exponent 0.98151276347… for exact equality of binary and ternary digit sums, including fixed index classes and shifts. [Paper and verification](number-theory/binary-ternary-digit-sums/README.md)
