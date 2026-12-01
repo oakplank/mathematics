@@ -1,5 +1,7 @@
 # Zero-length projections of independent Cantor sets
 
+The paper and its full Lean proof now have a [standalone repository](https://github.com/oakplank/zero-length-cantor-projections). This directory preserves the original publication.
+
 The middle-thirds Cantor set plus a scaled middle-fourths Cantor set has zero Lebesgue length for a dense set of positive scales. This set of scales is a countable intersection of open sets. Peres and Shmerkin's theorem gives Hausdorff dimension one at every positive scale. The unscaled case remains open here.
 
 [Paper (PDF)](cantor-projections.pdf) · [End-to-end Lean theorem](ProductDimension.lean) · [Orthogonal projection proof](HochmanAudit.lean) · [Cantor sum proof](MissingInterval.lean) · [Typesetting source](cantor-projections.typ)

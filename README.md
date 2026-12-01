@@ -45,7 +45,7 @@ A second note answers Durfee’s question about multiple zeros away from −2. O
 
 ## Hochman 4.10
 
-A dense set of positive scales gives dimension-one Cantor sums with zero length. The paper matches the example to Hochman's question. Lean checks the dense set of zero-length scales. [Paper and verification](fractal-geometry/hochman-4-10/README.md)
+The base-3 and base-4 Cantor digit sets give a counterexample to Hochman's projection question. For a dense set of positive slopes, the projection of their entire product has zero length. The standalone repository contains the paper and the full Lean proof. [Paper and verification](https://github.com/oakplank/zero-length-cantor-projections) · [Original archive](fractal-geometry/hochman-4-10/README.md)
 
 ## Banaji–Yu Conjecture 4.5
 
