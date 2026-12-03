@@ -71,6 +71,10 @@ Give the three digits $-1,0,1$ equal probabilities in base eight, then send each
 
 **Which multipliers spread points evenly around a circle?** At base two, the multipliers $1,4,9,18,\ldots$ spread every doubling-invariant distribution with no point masses evenly in the limit of the averages. The nearby choices $1,3,7,15,\ldots$ do so only for the uniform input. The paper gives an exact rule for switching between the two and classifies successful increasing sequences for every base. The powers $1,3,9,27,\ldots$ at base two remain open. [Plain-English guide](fractal-geometry/badea-grivaux-5-6/README.md) · [Research preprint and Lean supplement](https://github.com/oakplank/haar-convergence-multiplier-sequences)
 
+## Badea–Grivaux, Question 5.8
+
+**When matrix images fail to become uniform.** For every pair of nonsingular integer matrices in dimension at least two, a typical probability invariant under the first matrix has no atoms, and its images under successive powers of the second matrix fail to approach uniform measure. In one example, two laws on the same line give opposite answers to the convergence test. [Plain-English guide](fractal-geometry/badea-grivaux-5-8/README.md) · [Research preprint and partial Lean supplement](https://github.com/oakplank/toral-pushforwards-badea-grivaux-5-8)
+
 ## Han Yu, Question 1.2
 
 Each of two explicit numbers avoids even three equally spaced ones in binary. Their product has arbitrarily long runs of consecutive ones. [See how the digits multiply](number-theory/han-yu-1-2/README.md) · [Paper and Lean proof](https://github.com/oakplank/erdosian-binary-products)
