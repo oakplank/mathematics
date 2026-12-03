@@ -67,6 +67,10 @@ A proposed proof gives a density for products of independent positive self-simil
 
 Give the three digits $-1,0,1$ equal probabilities in base eight, then send each number $x$ to $x+x^2$. At frequencies $64^n$, the Fourier coefficients stay too large for the proposed decay bound. [Explanation](fractal-geometry/banaji-yu-5-11/README.md) · [Paper and Lean proof](https://github.com/oakplank/banaji-yu-fourier-decay)
 
+## Badea–Grivaux, Question 5.6
+
+**Which multipliers spread points evenly around a circle?** At base two, the multipliers $1,4,9,18,\ldots$ spread every doubling-invariant distribution with no point masses evenly in the limit of the averages. The nearby choices $1,3,7,15,\ldots$ do so only for the uniform input. The paper gives an exact rule for switching between the two and classifies successful increasing sequences for every base. The powers $1,3,9,27,\ldots$ at base two remain open. [Plain-English guide](fractal-geometry/badea-grivaux-5-6/README.md) · [Research preprint and Lean supplement](https://github.com/oakplank/haar-convergence-multiplier-sequences)
+
 ## Han Yu, Question 1.2
 
 Each of two explicit numbers avoids even three equally spaced ones in binary. Their product has arbitrarily long runs of consecutive ones. [See how the digits multiply](number-theory/han-yu-1-2/README.md) · [Paper and Lean proof](https://github.com/oakplank/erdosian-binary-products)
