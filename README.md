@@ -59,6 +59,10 @@ How large can the successive sums of sets on a circle be? The paper constructs i
 
 A proposed proof gives a density for products of independent positive self-similar random variables when their lower correlation dimensions sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-6/README.md)
 
+## Banaji–Yu Question 5.11
+
+Give the three digits $-1,0,1$ equal probabilities in base eight, then send each number $x$ to $x+x^2$. At frequencies $64^n$, the Fourier coefficients stay too large for the proposed decay bound. [Explanation](fractal-geometry/banaji-yu-5-11/README.md) · [Paper and Lean proof](https://github.com/oakplank/banaji-yu-fourier-decay)
+
 ## Han Yu, Question 1.2
 
 Each of two explicit numbers avoids even three equally spaced ones in binary. Their product has arbitrarily long runs of consecutive ones. [See how the digits multiply](number-theory/han-yu-1-2/README.md) · [Paper and Lean proof](https://github.com/oakplank/erdosian-binary-products)
