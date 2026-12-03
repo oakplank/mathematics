@@ -51,6 +51,10 @@ The base-3 and base-4 Cantor sets with digits 0 and 1 form a planar set of dimen
 
 Choose a number from each of several self-similar sets on the line and multiply them. When the input dimensions sum to more than one, the possible products have positive length. Lean verifies the full set theorem. [Explanation and example](fractal-geometry/banaji-yu-4-5/README.md) · [Paper and Lean proof](https://github.com/oakplank/banaji-yu-product-sets)
 
+## Lindenstrauss–Meiri–Peres, Question 2
+
+**Adding random points on a circle.** For an ergodic distribution with positive entropy under multiplication by an integer, the lower Hausdorff dimension of the sum of $n$ independent points increases to one. The proof gives one bound that also covers rare ergodic components. A two-digit example shows why average entropy misses the distinction. [Plain-English guide](fractal-geometry/lindenstrauss-meiri-peres-q2/README.md) · [Research preprint and partial Lean supplement](https://github.com/oakplank/lindenstrauss-meiri-peres-question-2)
+
 ## Lindenstrauss–Meiri–Peres, Question 4
 
 How large can the successive sums of sets on a circle be? The paper constructs invariant sets of prescribed dimensions whose sums stay a fixed distance below dimension one, for every sequence on the convergent side of the authors’ criterion. [Explanation](fractal-geometry/lindenstrauss-meiri-peres-q4/README.md) · [Paper and Lean proof](https://github.com/oakplank/lindenstrauss-meiri-peres-question-4)
