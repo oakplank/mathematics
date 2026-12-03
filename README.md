@@ -75,6 +75,10 @@ Give the three digits $-1,0,1$ equal probabilities in base eight, then send each
 
 Each of two explicit numbers avoids even three equally spaced ones in binary. Their product has arbitrarily long runs of consecutive ones. [See how the digits multiply](number-theory/han-yu-1-2/README.md) · [Paper and Lean proof](https://github.com/oakplank/erdosian-binary-products)
 
+## Expository construction of a binary circle semigroup
+
+**How a binary circle semigroup misses one third.** An explicit set has Hausdorff dimension one, stays closed under addition modulo one and allows any ones to be erased. Its binary strings have long runs of zeros, which rule out one third. The note derives the general February 2018 counterexample from earlier work and explains why a free digit gives the opposite implication in the April arXiv version. [Plain-English guide](fractal-geometry/binary-circle-semigroups/README.md) · [Expository paper and Lean proofs](https://github.com/oakplank/binary-circle-semigroups)
+
 ## Binary and ternary digit sums
 
 A proposed proof gives the exponent 0.98151276347… for exact equality of binary and ternary digit sums, including fixed index classes and shifts. [Paper and verification](number-theory/binary-ternary-digit-sums/README.md)
