@@ -1,11 +1,21 @@
-# Absolute continuity of products of self-similar measures
+# When does a product of fractal random numbers have a density?
 
-When independent positive random numbers come from self-similar distributions, when does their product have a density? This preprint gives a proposed proof for every finite number of factors when their lower correlation dimensions sum to more than one. It covers unequal contraction ratios, exact overlaps, and reflections. The proof also gives the conclusion under the weaker assumption that the sum of the lower information dimensions exceeds one. [Banaji and Yu, Conjecture 4.6](https://arxiv.org/html/2503.07508v3#S4.Thmthm6)
+Take two or more independent random numbers. Each comes from a self-similar distribution supported on the positive real line. Banaji and Yu asked whether their product has a density when the inputs’ lower correlation dimensions add to more than one. The answer is yes. This means that every set of product values with zero length has probability zero. [Original question](https://arxiv.org/html/2503.07508v3#S4.Thmthm6) · [Paper and Lean proof](https://github.com/oakplank/banaji-yu-product-measures/releases/tag/v1.0.0)
 
-[Paper (PDF)](products-of-measures.pdf) · [Typesetting source](products-of-measures.typ) · [Examples and checks](check_examples.py)
+## An example you can build with a coin
 
-The paper gives the positive-contraction argument and the orientation argument in the same document. Key inputs are the random dimension theorem of Solomyak and Śpiewak and the projection theorem of Algom and Shmerkin. A separate Codex session reviewed the conditional estimates and the return from stationary times to the original measures. This is an analytic candidate proof awaiting independent human review. [Random dimension input](https://arxiv.org/abs/2301.10620) · [Projection input](https://arxiv.org/abs/2407.16262)
+Start with the interval $[1,2]$. Toss a fair coin and keep either its left third or its right third. Toss again and keep the corresponding third of the remaining interval. Continue forever. The intervals shrink to one random number $X$.
 
-Run `python check_examples.py` with Python 3.10 or later for finite examples, including signed compositions and an overlapping presentation. Rebuild the PDF with `typst compile products-of-measures.typ`.
+After $n$ tosses, the interval has length $3^{-n}$. Two independent draws follow the same first $n$ choices with probability $2^{-n}$. Distinct remaining intervals are separated by at least their length. This gives the lower correlation dimension $\log 2/\log 3$, about $0.631$. It measures how often independent draws land close together.
 
-Jacob Branch directed the research. OpenAI Codex developed the proof and computations.
+Repeat the construction with fresh tosses to get $Y$. The dimensions for $X$ and $Y$ add to about $1.262$, above the threshold of one. Each input is concentrated on a set of zero length. The product $XY$ has a density.
+
+## What makes the proof work
+
+Taking logarithms changes multiplication into addition. Near an input $x$, the slope of $\log x$ is $1/x$. The proof works at the slopes of the numbers actually drawn. It reserves a random swap of two letters in each input. The remaining choices spread most of the probability across small intervals. For two swaps to reinforce the same frequency, the ratio of the inputs must fall into one of a small collection of intervals. Those events have summably small total error as the scale shrinks. The argument also works with reflections, unequal contraction ratios and exact overlaps. [Seven-page preprint](https://github.com/oakplank/banaji-yu-product-measures/blob/v1.0.0/products-of-measures.pdf)
+
+## Proof and publication
+
+The standalone release includes the expanded Lean statement, all local proof sources, a verifier and its source hashes. The clean build compiled 283 local modules and 155 upstream modules. It checked 670 local axiom reports, two upstream reports and the final theorem with Lean’s kernel checker. Jacob Branch directed the research. OpenAI Codex developed the proof and formalization. Independent specialist review is pending. [Expanded theorem](https://github.com/oakplank/banaji-yu-product-measures/blob/v1.0.0/proof/Statement.lean) · [Verification receipt](https://github.com/oakplank/banaji-yu-product-measures/blob/v1.0.0/verification.json)
+
+The first manuscript and its examples are preserved here. [Earlier PDF](products-of-measures.pdf) · [Typesetting source](products-of-measures.typ) · [Examples](check_examples.py)

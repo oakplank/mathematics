@@ -61,7 +61,7 @@ How large can the successive sums of sets on a circle be? The paper constructs i
 
 ## Banaji–Yu Conjecture 4.6
 
-A proposed proof gives a density for products of independent positive self-similar random variables when their lower correlation dimensions sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-6/README.md)
+Multiply independent random numbers drawn from self-similar distributions supported on the positive line. Their product has a density whenever their lower correlation dimensions sum to more than one. [Plain-English explanation](fractal-geometry/banaji-yu-4-6/README.md) · [Standalone paper and Lean proof](https://github.com/oakplank/banaji-yu-product-measures/releases/tag/v1.0.0)
 
 ## Banaji–Yu Question 5.11
 
