@@ -45,7 +45,7 @@ A second note answers Durfee’s question about multiple zeros away from −2. O
 
 ## Hochman 4.10
 
-The base-3 and base-4 Cantor digit sets give a counterexample to Hochman's projection question. For a dense set of positive slopes, the projection of their entire product has zero length. The standalone repository contains the paper and the full Lean proof. [Paper and verification](https://github.com/oakplank/zero-length-cantor-projections) · [Original archive](fractal-geometry/hochman-4-10/README.md)
+The base-3 and base-4 Cantor sets with digits 0 and 1 form a planar set of dimension about 1.131. From a dense set of directions its entire shadow has zero length. [How the shadows work](fractal-geometry/hochman-4-10/guide.md) · [Paper and Lean proof](https://github.com/oakplank/zero-length-cantor-projections)
 
 ## Banaji–Yu Conjecture 4.5
 
