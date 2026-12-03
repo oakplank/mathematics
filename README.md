@@ -55,6 +55,10 @@ Choose a number from each of several self-similar sets on the line and multiply 
 
 A proposed proof gives a density for products of independent positive self-similar random variables when their lower correlation dimensions sum to more than one. [Paper and verification](fractal-geometry/banaji-yu-4-6/README.md)
 
+## Han Yu, Question 1.2
+
+Each of two explicit numbers avoids even three equally spaced ones in binary. Their product has arbitrarily long runs of consecutive ones. [See how the digits multiply](number-theory/han-yu-1-2/README.md) · [Paper and Lean proof](https://github.com/oakplank/erdosian-binary-products)
+
 ## Binary and ternary digit sums
 
 A proposed proof gives the exponent 0.98151276347… for exact equality of binary and ternary digit sums, including fixed index classes and shifts. [Paper and verification](number-theory/binary-ternary-digit-sums/README.md)
